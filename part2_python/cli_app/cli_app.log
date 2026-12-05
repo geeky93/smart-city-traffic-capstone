@@ -1,0 +1,36 @@
+2026-12-05 17:05:07,858 | INFO     | traffic_cli | main | Command invoked: lookup with arguments {'datetime': '2017-05-10 08:00'}
+2026-12-05 17:05:08,011 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:08,016 | INFO     | traffic_cli | main | Command lookup completed
+2026-12-05 17:05:08,399 | INFO     | traffic_cli | main | Command invoked: day with arguments {'date': '2017-07-04'}
+2026-12-05 17:05:08,567 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:08,573 | INFO     | traffic_cli | main | Command day completed
+2026-12-05 17:05:08,933 | INFO     | traffic_cli | main | Command invoked: peaks with arguments {'day_type': 'weekday', 'top': 5}
+2026-12-05 17:05:09,111 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:09,137 | INFO     | traffic_cli | main | Command peaks completed
+2026-12-05 17:05:09,488 | INFO     | traffic_cli | main | Command invoked: compare with arguments {'hour': None}
+2026-12-05 17:05:09,643 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:09,653 | INFO     | traffic_cli | main | Command compare completed
+2026-12-05 17:05:10,002 | INFO     | traffic_cli | main | Command invoked: compare with arguments {'hour': 8}
+2026-12-05 17:05:10,148 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:10,159 | INFO     | traffic_cli | main | Command compare completed
+2026-12-05 17:05:10,547 | INFO     | traffic_cli | main | Command invoked: best-time with arguments {'day_type': 'weekday', 'weather': None, 'start': 7, 'end': 19, 'duration': 1}
+2026-12-05 17:05:10,702 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:10,721 | INFO     | traffic_cli | main | Command best-time completed
+2026-12-05 17:05:11,085 | INFO     | traffic_cli | main | Command invoked: best-time with arguments {'day_type': 'weekday', 'weather': 'Snow', 'start': 6, 'end': 10, 'duration': 1}
+2026-12-05 17:05:11,247 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:11,271 | INFO     | traffic_cli | main | Command best-time completed
+2026-12-05 17:05:11,619 | INFO     | traffic_cli | main | Command invoked: best-time with arguments {'day_type': 'weekend', 'weather': None, 'start': 8, 'end': 20, 'duration': 2}
+2026-12-05 17:05:11,772 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:11,786 | INFO     | traffic_cli | main | Command best-time completed
+2026-12-05 17:05:12,127 | INFO     | traffic_cli | main | Command invoked: summary with arguments {'year': 2017}
+2026-12-05 17:05:12,275 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:12,285 | INFO     | traffic_cli | main | Command summary completed
+2026-12-05 17:05:12,620 | INFO     | traffic_cli | main | Command invoked: lookup with arguments {'datetime': '2017-13-45 08:00'}
+2026-12-05 17:05:12,771 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:12,771 | ERROR    | traffic_cli | main | Invalid input for 'lookup': Invalid datetime '2017-13-45 08:00'. Use the format YYYY-MM-DD HH:MM, e.g. 2017-05-10 08:00
+2026-12-05 17:05:13,173 | INFO     | traffic_cli | main | Command invoked: best-time with arguments {'day_type': 'weekday', 'weather': 'Tornado', 'start': 6, 'end': 20, 'duration': 1}
+2026-12-05 17:05:13,323 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:13,339 | ERROR    | traffic_cli | main | Invalid input for 'best-time': Unknown weather 'Tornado'. Choose from: Clear, Clouds, Drizzle, Fog, Haze, Mist, Rain, Smoke, Snow, Thunderstorm
+2026-12-05 17:05:13,661 | INFO     | traffic_cli | main | Command invoked: peaks with arguments {'day_type': 'weekday', 'top': 50}
+2026-12-05 17:05:13,792 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-05 17:05:13,792 | ERROR    | traffic_cli | main | Invalid input for 'peaks': --top must be between 1 and 24

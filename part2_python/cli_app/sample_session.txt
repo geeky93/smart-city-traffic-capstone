@@ -1,0 +1,113 @@
+$ python cli_app/traffic_cli.py lookup --datetime "2017-05-10 08:00"
+Wednesday 10 May 2017, 08:00
+  Traffic volume : 5,847 vehicles/hour  [HIGH (congested); quartile class Severe]
+  Typical Wed 08:00 : 5,881 (this hour is -34)
+  Weather        : Clouds (broken clouds), 12.2 C, clouds 75%
+  Rain / snow    : 0.0 mm / 0.0 mm
+  Holiday        : None
+[exit code 0]
+
+$ python cli_app/traffic_cli.py day --date 2017-07-04
+Tuesday 04 Jul 2017: 24 hours recorded, Holiday
+Hour   Volume  Level            Weather        Temp C
+   0    1,225  LOW              Clear            20.3
+   1      746  LOW              Clear            19.7
+   2      592  LOW              Clear            19.3
+   3      440  LOW              Clear            18.7
+   4      443  LOW              Clear            18.1
+   5      775  LOW              Clear            18.2
+   6    1,125  LOW              Clear            18.4
+   7    1,091  LOW              Clear            19.1
+   8    1,333  LOW              Clear            20.3
+   9    1,939  LOW              Clouds           21.9
+  10    2,385  LOW              Clouds           23.1
+  11    2,921  LOW              Clouds           24.9
+  12    3,101  LOW              Clouds           26.5
+  13    3,108  LOW              Clear            27.3
+  14    3,408  LOW              Clouds           27.8
+  15    3,379  LOW              Clouds           28.7
+  16    3,350  LOW              Clear            28.9
+  17    3,398  LOW              Clouds           29.4
+  18    2,943  LOW              Clouds           29.6
+  19    2,828  LOW              Clouds           29.0
+  20    2,906  LOW              Clouds           27.9
+  21    2,696  LOW              Clouds           26.8
+  22    2,837  LOW              Clear            25.9
+  23    2,236  LOW              Thunderstorm     24.9
+Daily total 51,205 | peak 3,408 at 14:00
+[exit code 0]
+
+$ python cli_app/traffic_cli.py peaks --day-type weekday --top 5
+Top 5 busiest hours (weekday, 27,776 records)
+Rank  Hour          Avg volume   % hours congested
+   1  16:00-16:59        6,325              94.3%
+   2  07:00-07:59        6,184              89.9%
+   3  17:00-17:59        5,894              84.3%
+   4  15:00-15:59        5,690              77.6%
+   5  08:00-08:59        5,629              70.5%
+[exit code 0]
+
+$ python cli_app/traffic_cli.py compare
+Weekday vs weekend vs holiday traffic (all hours)
+Day type    Hours      Avg   Median     Max  % congested
+Weekday    27,776    3,601    4,286   7,280        21.6%
+Weekend    11,596    2,624    2,770   6,645         0.4%
+Holiday     1,203    2,559    2,588   6,823         5.3%
+Weekday traffic is +37% vs weekend on average.
+[exit code 0]
+
+$ python cli_app/traffic_cli.py compare --hour 8
+Weekday vs weekend vs holiday traffic (08:00)
+Day type    Hours      Avg   Median     Max  % congested
+Weekday     1,146    5,629    5,772   6,888        70.5%
+Weekend       490    2,354    2,266   3,824         0.0%
+Holiday        53    2,905    2,014   6,266        17.0%
+Weekday traffic is +139% vs weekend on average.
+[exit code 0]
+
+$ python cli_app/traffic_cli.py best-time --day-type weekday --from 7 --to 19
+Recommended travel window for weekday journeys between 07:00 and 19:59:
+  BEST : 19:00-19:59  typical 3,373 vehicles/hour [LOW]
+  AVOID: 16:00-16:59  typical 6,421 vehicles/hour [HIGH (congested)]
+  Travelling in the best window instead of the worst means about 47% fewer vehicles on the road.
+  (Median of 27,776 historical records.)
+[exit code 0]
+
+$ python cli_app/traffic_cli.py best-time --day-type weekday --from 6 --to 10 --weather Snow
+Recommended travel window for weekday journeys in Snow weather between 06:00 and 10:59:
+  BEST : 10:00-10:59  typical 4,302 vehicles/hour [LOW]
+  AVOID: 07:00-07:59  typical 5,678 vehicles/hour [HIGH (congested)]
+  Travelling in the best window instead of the worst means about 24% fewer vehicles on the road.
+  (Median of 1,954 historical records.)
+[exit code 0]
+
+$ python cli_app/traffic_cli.py best-time --day-type weekend --from 8 --to 20 --duration 2
+Recommended travel window for weekend journeys between 08:00 and 20:59:
+  BEST : 08:00-09:59  typical 2,707 vehicles/hour [LOW]
+  AVOID: 13:00-14:59  typical 4,457 vehicles/hour [LOW]
+  Travelling in the best window instead of the worst means about 39% fewer vehicles on the road.
+  (Median of 11,596 historical records.)
+[exit code 0]
+
+$ python cli_app/traffic_cli.py summary --year 2017
+Summary (2017)
+  Hours recorded      : 8,713  (2017-01-01 to 2017-12-31)
+  Avg traffic volume  : 3,377 vehicles/hour (median 3,593)
+  Congested hours     : 15.8% (> 5,500 vehicles)
+  Busiest hour of day : 16:00
+  Avg temperature     : 8.4 C
+  Most common weather : Clear
+[exit code 0]
+
+$ python cli_app/traffic_cli.py lookup --datetime "2017-13-45 08:00"
+2026-12-05 17:05:12,771 | ERROR    | traffic_cli | main | Invalid input for 'lookup': Invalid datetime '2017-13-45 08:00'. Use the format YYYY-MM-DD HH:MM, e.g. 2017-05-10 08:00
+[exit code 2]
+
+$ python cli_app/traffic_cli.py best-time --weather Tornado
+2026-12-05 17:05:13,339 | ERROR    | traffic_cli | main | Invalid input for 'best-time': Unknown weather 'Tornado'. Choose from: Clear, Clouds, Drizzle, Fog, Haze, Mist, Rain, Smoke, Snow, Thunderstorm
+[exit code 2]
+
+$ python cli_app/traffic_cli.py peaks --top 50
+2026-12-05 17:05:13,792 | ERROR    | traffic_cli | main | Invalid input for 'peaks': --top must be between 1 and 24
+[exit code 2]
+
