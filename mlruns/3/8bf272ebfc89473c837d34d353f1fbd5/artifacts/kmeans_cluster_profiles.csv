@@ -1,0 +1,5 @@
+cluster,hours,traffic_volume,peak_hour,median_hour,non_working_day,weather_severity,temp_c,pct_congested,top_weather,name,share_pct
+1,6194,1242.03,1,5.0,1.0,1.27,4.55,0.0,Clear,Overnight low demand,15.27
+3,12806,1607.49,23,5.0,0.0,1.27,7.16,0.0,Clear,Weekday shoulder/evening,31.58
+0,6587,3918.6,13,15.0,1.0,1.2,11.4,0.02,Clouds,Weekend/holiday daytime,16.24
+2,14970,5305.77,16,12.0,0.0,1.34,9.26,0.4,Clouds,Weekday rush-hour congestion,36.91

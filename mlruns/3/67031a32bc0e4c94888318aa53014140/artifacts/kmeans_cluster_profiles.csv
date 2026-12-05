@@ -1,0 +1,7 @@
+cluster,hours,traffic_volume,peak_hour,median_hour,non_working_day,weather_severity,temp_c,pct_congested,top_weather,name,share_pct
+5,5075,1341.61,23,6.0,1.0,0.6,4.12,0.0,Clear,Weekend/holiday overnight,12.51
+0,8498,1375.42,23,4.0,0.0,0.61,5.3,0.0,Clear,"Weekday overnight, calm weather",20.95
+4,4520,1500.26,3,5.0,0.35,3.48,7.08,0.0,Rain,"Adverse weather, off-peak",11.14
+1,6104,3992.5,13,14.0,1.0,1.16,11.82,0.02,Clouds,Weekend/holiday daytime,15.05
+2,8188,5090.7,16,16.0,0.0,1.05,14.98,0.4,Clouds,Weekday afternoon/PM peak (warmer),20.19
+3,8172,5162.37,10,9.0,0.0,1.52,5.0,0.34,Clouds,Weekday morning peak (cooler),20.15
