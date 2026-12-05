@@ -1,0 +1,32 @@
+2026-12-05 17:11:37,410 | INFO     | common | load_features | Loaded Part 2 features: 40575 rows x 52 columns
+2026-12-05 17:11:37,433 | WARNING  | common | load_features | Excluded 18 hour(s) flagged as sensor anomalies in Part 2 from modelling
+2026-12-05 17:11:37,436 | INFO     | common | add_proxy_label | Proxy label high_risk created: 3192 positives (7.9% of 40557 hours)
+2026-12-05 17:11:38,869 | INFO     | unsupervised | choose_k | K-means k=2 inertia=181198 silhouette=0.247
+2026-12-05 17:11:40,294 | INFO     | unsupervised | choose_k | K-means k=3 inertia=154154 silhouette=0.252
+2026-12-05 17:11:41,637 | INFO     | unsupervised | choose_k | K-means k=4 inertia=137662 silhouette=0.251
+2026-12-05 17:11:42,919 | INFO     | unsupervised | choose_k | K-means k=5 inertia=121498 silhouette=0.237
+2026-12-05 17:11:44,222 | INFO     | unsupervised | choose_k | K-means k=6 inertia=110606 silhouette=0.240
+2026-12-05 17:11:45,551 | INFO     | unsupervised | choose_k | K-means k=7 inertia=101902 silhouette=0.240
+2026-12-05 17:11:46,876 | INFO     | unsupervised | choose_k | K-means k=8 inertia=95476 silhouette=0.239
+2026-12-05 17:11:48,306 | INFO     | unsupervised | choose_k | K-means k=9 inertia=87822 silhouette=0.249
+2026-12-05 17:11:48,308 | INFO     | unsupervised | choose_k | Silhouette spread across k=2..9 is only 0.015; selected k=6 for interpretability (silhouette 0.012 below the maximum)
+2026-12-05 17:11:48,635 | INFO     | unsupervised | kmeans_clusters | Cluster 5 'Weekend/holiday overnight': 5075 hours, avg volume 1342, peak hour 23, weekend/holiday share 100%, weather severity 0.60, temp 4.1C, 0% congested
+2026-12-05 17:11:48,635 | INFO     | unsupervised | kmeans_clusters | Cluster 0 'Weekday overnight, calm weather': 8498 hours, avg volume 1375, peak hour 23, weekend/holiday share 0%, weather severity 0.61, temp 5.3C, 0% congested
+2026-12-05 17:11:48,635 | INFO     | unsupervised | kmeans_clusters | Cluster 4 'Adverse weather, off-peak': 4520 hours, avg volume 1500, peak hour 3, weekend/holiday share 35%, weather severity 3.48, temp 7.1C, 0% congested
+2026-12-05 17:11:48,635 | INFO     | unsupervised | kmeans_clusters | Cluster 1 'Weekend/holiday daytime': 6104 hours, avg volume 3992, peak hour 13, weekend/holiday share 100%, weather severity 1.16, temp 11.8C, 2% congested
+2026-12-05 17:11:48,636 | INFO     | unsupervised | kmeans_clusters | Cluster 2 'Weekday afternoon/PM peak (warmer)': 8188 hours, avg volume 5091, peak hour 16, weekend/holiday share 0%, weather severity 1.05, temp 15.0C, 40% congested
+2026-12-05 17:11:48,636 | INFO     | unsupervised | kmeans_clusters | Cluster 3 'Weekday morning peak (cooler)': 8172 hours, avg volume 5162, peak hour 10, weekend/holiday share 0%, weather severity 1.52, temp 5.0C, 34% congested
+2026-12-05 17:11:48,977 | INFO     | unsupervised | kmeans_clusters | Saved figure /home/claude/smart-city-traffic-capstone/part3_machine_learning/results/figures/kmeans_clusters.png
+2026-12-05 17:11:49,046 | INFO     | unsupervised | association_rules_mining | Transactions: 40557 hours x 21 items
+2026-12-05 17:11:49,173 | INFO     | unsupervised | association_rules_mining | Kept 190 rules predicting congestion (confidence >= 0.5, lift >= 1.2)
+2026-12-05 17:11:49,179 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Weekend AND Time=Night AND Weather=Severe(Snow/Storm) THEN Congestion=Low (support 0.007, confidence 0.95, lift 3.81)
+2026-12-05 17:11:49,179 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Weekend AND Temp=Freezing AND Time=Night THEN Congestion=Low (support 0.022, confidence 0.95, lift 3.79)
+2026-12-05 17:11:49,179 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Weekend AND Time=PM Peak AND Weather=Rain THEN Congestion=High (support 0.005, confidence 0.92, lift 3.69)
+2026-12-05 17:11:49,180 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Weekday AND Temp=Mild AND Time=AM Peak THEN Congestion=Severe (support 0.038, confidence 0.92, lift 3.69)
+2026-12-05 17:11:49,180 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Weekend AND Temp=Warm AND Time=PM Peak THEN Congestion=High (support 0.021, confidence 0.91, lift 3.64)
+2026-12-05 17:11:49,180 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Weekend AND Time=Night AND Weather=Cloudy THEN Congestion=Low (support 0.017, confidence 0.91, lift 3.64)
+2026-12-05 17:11:49,180 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Weekday AND Time=AM Peak AND Weather=LowVisibility THEN Congestion=Severe (support 0.016, confidence 0.91, lift 3.63)
+2026-12-05 17:11:49,180 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Weekend AND Time=Night AND Weather=LowVisibility THEN Congestion=Low (support 0.008, confidence 0.90, lift 3.61)
+2026-12-05 17:11:49,180 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Weekend AND Time=Night THEN Congestion=Low (support 0.064, confidence 0.90, lift 3.59)
+2026-12-05 17:11:49,180 | INFO     | unsupervised | association_rules_mining | Rule: IF Day=Holiday AND Time=Night THEN Congestion=Low (support 0.007, confidence 0.90, lift 3.58)
+2026-12-05 17:11:49,873 | INFO     | unsupervised | main | Unsupervised analysis complete

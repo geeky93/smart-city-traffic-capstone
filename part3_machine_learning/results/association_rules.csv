@@ -1,0 +1,191 @@
+antecedents,consequents,support,confidence,lift
+Day=Weekend AND Time=Night AND Weather=Severe(Snow/Storm),Congestion=Low,0.0066,0.9504,3.8064
+Day=Weekend AND Temp=Freezing AND Time=Night,Congestion=Low,0.0224,0.9469,3.7927
+Day=Weekend AND Time=PM Peak AND Weather=Rain,Congestion=High,0.0051,0.9241,3.6943
+Day=Weekday AND Temp=Mild AND Time=AM Peak,Congestion=Severe,0.0379,0.9221,3.6872
+Day=Weekend AND Temp=Warm AND Time=PM Peak,Congestion=High,0.021,0.911,3.6421
+Day=Weekend AND Time=Night AND Weather=Cloudy,Congestion=Low,0.0168,0.9092,3.6416
+Day=Weekday AND Time=AM Peak AND Weather=LowVisibility,Congestion=Severe,0.0156,0.9067,3.626
+Day=Weekend AND Time=Night AND Weather=LowVisibility,Congestion=Low,0.0082,0.9022,3.6134
+Day=Weekend AND Time=Night,Congestion=Low,0.0644,0.8963,3.59
+Day=Holiday AND Time=Night,Congestion=Low,0.0067,0.8951,3.585
+Day=Weekend AND Temp=Mild AND Time=Night,Congestion=Low,0.0232,0.8902,3.5653
+Temp=Freezing AND Time=Evening AND Weather=Cloudy,Congestion=Medium,0.012,0.8834,3.532
+Day=Weekday AND Time=AM Peak AND Weather=Rain,Congestion=Severe,0.0125,0.8817,3.526
+Day=Weekend AND Time=Night AND Weather=Clear,Congestion=Low,0.0266,0.88,3.5246
+Temp=Warm AND Time=Night AND Weather=Cloudy,Congestion=Low,0.0131,0.8791,3.5212
+Time=Evening AND Weather=Severe(Snow/Storm),Congestion=Medium,0.01,0.8804,3.5201
+Temp=Freezing AND Time=Night AND Weather=Severe(Snow/Storm),Congestion=Low,0.013,0.8744,3.5021
+Temp=Freezing AND Time=Evening,Congestion=Medium,0.0279,0.8749,3.498
+Day=Weekend AND Time=Night AND Weather=Rain,Congestion=Low,0.0062,0.872,3.4925
+Day=Weekday AND Temp=Freezing AND Time=Evening,Congestion=Medium,0.0188,0.8719,3.4858
+Time=Night AND Weather=Severe(Snow/Storm),Congestion=Low,0.0219,0.8673,3.4738
+Day=Weekday AND Time=Evening AND Weather=Severe(Snow/Storm),Congestion=Medium,0.0068,0.8679,3.4701
+Day=Weekend AND Time=PM Peak AND Weather=Cloudy,Congestion=High,0.019,0.867,3.4659
+Temp=Freezing AND Time=Night AND Weather=Clear,Congestion=Low,0.0268,0.8645,3.4627
+Day=Weekday AND Time=AM Peak AND Weather=Clear,Congestion=Severe,0.0284,0.8656,3.4615
+Temp=Freezing AND Time=Night AND Weather=Cloudy,Congestion=Low,0.0233,0.8629,3.4561
+Day=Weekend AND Temp=Freezing AND Time=Evening,Congestion=Medium,0.0077,0.8643,3.4554
+Temp=Freezing AND Time=Night,Congestion=Low,0.0706,0.8623,3.4537
+Temp=Warm AND Time=Night AND Weather=Clear,Congestion=Low,0.0263,0.8606,3.4469
+Day=Weekend AND Time=PM Peak AND Weather=Clear,Congestion=High,0.012,0.8619,3.4458
+Day=Weekend AND Temp=Warm AND Time=Midday,Congestion=High,0.0222,0.8612,3.443
+Time=Night AND Weather=Cloudy,Congestion=Low,0.0589,0.8596,3.4427
+Time=Night AND Weather=Clear,Congestion=Low,0.0831,0.8569,3.432
+Temp=Warm AND Time=Night,Congestion=Low,0.0647,0.855,3.4245
+Temp=Freezing AND Time=Evening AND Weather=Clear,Congestion=Medium,0.0093,0.8549,3.4179
+Time=Night,Congestion=Low,0.2143,0.8532,3.4174
+Day=Weekend AND Time=PM Peak,Congestion=High,0.0402,0.8545,3.4159
+Day=Weekday AND Temp=Warm AND Time=Night,Congestion=Low,0.044,0.8528,3.4158
+Temp=Mild AND Time=Evening AND Weather=Rain,Congestion=Medium,0.0058,0.854,3.4145
+Day=Weekend AND Temp=Warm AND Time=Night,Congestion=Low,0.0188,0.8493,3.4018
+Temp=Warm AND Time=Night AND Weather=Rain,Congestion=Low,0.0116,0.8486,3.399
+Day=Weekday AND Time=AM Peak,Congestion=Severe,0.0956,0.8489,3.3946
+Temp=Mild AND Time=Night AND Weather=Clear,Congestion=Low,0.03,0.847,3.3925
+Temp=Warm AND Time=Night AND Weather=Severe(Snow/Storm),Congestion=Low,0.0052,0.8468,3.3915
+Day=Weekday AND Time=Night AND Weather=Clear,Congestion=Low,0.0541,0.8458,3.3876
+Temp=Mild AND Time=Night AND Weather=Cloudy,Congestion=Low,0.0225,0.8452,3.3853
+Time=Night AND Weather=Rain,Congestion=Low,0.0237,0.8452,3.3853
+Temp=Mild AND Time=Night,Congestion=Low,0.079,0.8439,3.38
+Day=Weekday AND Time=AM Peak AND Weather=Cloudy,Congestion=Severe,0.0314,0.8446,3.3776
+Temp=Mild AND Time=Night AND Weather=Rain,Congestion=Low,0.0117,0.8425,3.3743
+Day=Weekend AND Temp=Mild AND Time=PM Peak,Congestion=High,0.0117,0.8434,3.3718
+Day=Weekday AND Temp=Warm AND Time=AM Peak,Congestion=Severe,0.0281,0.8426,3.3694
+Time=Evening AND Weather=Rain,Congestion=Medium,0.0126,0.8407,3.3613
+Day=Weekday AND Time=Night AND Weather=Cloudy,Congestion=Low,0.0397,0.8374,3.354
+Day=Weekday AND Time=Night AND Weather=Severe(Snow/Storm),Congestion=Low,0.0146,0.8343,3.3414
+Temp=Warm AND Time=Late Evening AND Weather=Cloudy,Congestion=Medium,0.0076,0.8356,3.3408
+Day=Weekday AND Time=Night,Congestion=Low,0.1432,0.8334,3.338
+Temp=Freezing AND Time=Night AND Weather=LowVisibility,Congestion=Low,0.0072,0.8333,3.3377
+Day=Weekday AND Time=Night AND Weather=Rain,Congestion=Low,0.017,0.8331,3.3369
+Day=Weekday AND Time=Evening AND Weather=Rain,Congestion=Medium,0.0087,0.8329,3.3302
+Day=Weekend AND Time=Midday AND Weather=Rain,Congestion=High,0.0056,0.8297,3.317
+Day=Weekday AND Temp=Freezing AND Time=Night,Congestion=Low,0.0456,0.8271,3.3126
+Temp=Mild AND Time=Night AND Weather=LowVisibility,Congestion=Low,0.0111,0.8257,3.3071
+Day=Weekend AND Temp=Warm AND Time=Late Evening,Congestion=Medium,0.0075,0.8266,3.3047
+Time=Night AND Weather=LowVisibility,Congestion=Low,0.0267,0.825,3.3042
+Day=Weekday AND Temp=Mild AND Time=Night,Congestion=Low,0.0536,0.8234,3.2977
+Temp=Warm AND Time=Evening AND Weather=Rain,Congestion=Medium,0.0065,0.823,3.2904
+Temp=Mild AND Time=Evening,Congestion=Medium,0.0323,0.8214,3.2842
+Day=Weekday AND Temp=Mild AND Time=Evening,Congestion=Medium,0.0226,0.8202,3.2793
+Temp=Warm AND Time=Night AND Weather=LowVisibility,Congestion=Low,0.0085,0.8171,3.2727
+Day=Weekday AND Time=Evening,Congestion=Medium,0.0703,0.8139,3.2542
+Time=Evening,Congestion=Medium,0.102,0.8125,3.2484
+Day=Weekend AND Temp=Mild AND Time=Evening,Congestion=Medium,0.0089,0.8112,3.2434
+Day=Weekend AND Time=Midday AND Weather=Cloudy,Congestion=High,0.0213,0.8099,3.2379
+Day=Weekday AND Time=Evening AND Weather=Cloudy,Congestion=Medium,0.0293,0.8001,3.199
+Day=Weekday AND Time=Evening AND Weather=Clear,Congestion=Medium,0.0224,0.7995,3.1964
+Temp=Mild AND Time=Evening AND Weather=Cloudy,Congestion=Medium,0.0138,0.7971,3.1871
+Time=Evening AND Weather=Cloudy,Congestion=Medium,0.0416,0.7971,3.1868
+Day=Weekend AND Time=Midday AND Weather=Clear,Congestion=High,0.0146,0.797,3.1864
+Day=Weekend AND Time=Evening,Congestion=Medium,0.0282,0.7946,3.1769
+Time=Evening AND Weather=Clear,Congestion=Medium,0.0331,0.792,3.1665
+Day=Weekend AND Time=Midday,Congestion=High,0.0471,0.792,3.166
+Day=Weekday AND Time=Night AND Weather=LowVisibility,Congestion=Low,0.0177,0.7892,3.1611
+Temp=Warm AND Time=Late Evening AND Weather=Clear,Congestion=Medium,0.0115,0.7895,3.1564
+Temp=Warm AND Time=Late Evening,Congestion=Medium,0.025,0.7889,3.1543
+Temp=Mild AND Time=Evening AND Weather=Clear,Congestion=Medium,0.0084,0.7852,3.1394
+Day=Weekday AND Temp=Warm AND Time=Evening,Congestion=Medium,0.0289,0.7758,3.1017
+Day=Weekday AND Temp=Freezing AND Time=AM Peak,Congestion=Severe,0.0295,0.7754,3.1008
+Day=Weekend AND Time=Evening AND Weather=Cloudy,Congestion=Medium,0.0109,0.7735,3.0926
+Day=Weekday AND Temp=Warm AND Time=Late Evening,Congestion=Medium,0.0167,0.7725,3.0884
+Day=Weekend AND Time=Late Evening AND Weather=Clear,Congestion=Medium,0.0078,0.7694,3.0762
+Temp=Warm AND Time=Evening,Congestion=Medium,0.0418,0.7693,3.0758
+Day=Weekend AND Time=Evening AND Weather=Clear,Congestion=Medium,0.0099,0.7667,3.0655
+Day=Weekday AND Temp=Warm AND Time=PM Peak,Congestion=Severe,0.0421,0.7662,3.0638
+Day=Weekday AND Time=PM Peak AND Weather=Cloudy,Congestion=Severe,0.042,0.7638,3.0543
+Temp=Warm AND Time=Evening AND Weather=Clear,Congestion=Medium,0.0155,0.7618,3.046
+Day=Weekday AND Temp=Mild AND Time=PM Peak,Congestion=Severe,0.0258,0.7583,3.0325
+Day=Weekday AND Time=PM Peak AND Weather=Rain,Congestion=Severe,0.0107,0.7548,3.0183
+Day=Weekend AND Temp=Mild AND Time=Midday,Congestion=High,0.0143,0.7539,3.0139
+Day=Weekday AND Time=PM Peak AND Weather=Clear,Congestion=Severe,0.0227,0.7492,2.9959
+Day=Weekend AND Time=Late Evening,Congestion=Medium,0.0182,0.747,2.9865
+Day=Weekday AND Time=PM Peak,Congestion=Severe,0.0844,0.7435,2.9731
+Day=Weekend AND Temp=Warm AND Time=Evening,Congestion=Medium,0.0116,0.7433,2.9718
+Temp=Warm AND Time=Evening AND Weather=Cloudy,Congestion=Medium,0.0159,0.7425,2.9687
+Day=Weekend AND Temp=Freezing AND Time=PM Peak,Congestion=High,0.0076,0.7422,2.967
+Time=Late Evening AND Weather=Cloudy,Congestion=Medium,0.02,0.7377,2.9494
+Day=Weekend AND Time=Late Evening AND Weather=Cloudy,Congestion=Medium,0.006,0.7364,2.9441
+Day=Weekday AND Time=Late Evening AND Weather=Cloudy,Congestion=Medium,0.0134,0.7348,2.9377
+Time=Late Evening AND Weather=Rain,Congestion=Medium,0.0072,0.73,2.9186
+Time=Late Evening AND Weather=Clear,Congestion=Medium,0.0253,0.7222,2.8875
+Day=Weekend AND Temp=Freezing AND Time=Midday,Congestion=High,0.0107,0.72,2.8784
+Time=Late Evening,Congestion=Medium,0.061,0.7147,2.8573
+Temp=Freezing AND Time=Midday AND Weather=Severe(Snow/Storm),Congestion=High,0.0083,0.7146,2.8567
+Day=Weekday AND Time=Late Evening AND Weather=Clear,Congestion=Medium,0.0171,0.7097,2.8376
+Temp=Mild AND Time=AM Peak AND Weather=Rain,Congestion=Severe,0.0068,0.7077,2.83
+Day=Weekday AND Time=Midday AND Weather=Severe(Snow/Storm),Congestion=High,0.0092,0.7062,2.8233
+Day=Weekend AND Temp=Mild AND Time=Late Evening,Congestion=Medium,0.0059,0.705,2.8187
+Day=Weekday AND Time=Late Evening,Congestion=Medium,0.0412,0.7049,2.8184
+Temp=Warm AND Time=Midday AND Weather=Rain,Congestion=High,0.0088,0.7,2.7984
+Temp=Mild AND Time=Late Evening AND Weather=Cloudy,Congestion=Medium,0.0069,0.6975,2.7887
+Time=Midday AND Weather=Severe(Snow/Storm),Congestion=High,0.0126,0.6878,2.7495
+Day=Weekday AND Time=AM Peak AND Weather=Severe(Snow/Storm),Congestion=Severe,0.0077,0.6842,2.7361
+Temp=Freezing AND Time=Late Evening AND Weather=Clear,Congestion=Medium,0.0067,0.6843,2.7361
+Time=Midday AND Weather=Rain,Congestion=High,0.0168,0.6824,2.7279
+Day=Weekday AND Temp=Freezing AND Time=Midday,Congestion=High,0.0238,0.6798,2.7177
+Temp=Freezing AND Time=Midday,Congestion=High,0.0355,0.6788,2.7135
+Day=Weekend AND Temp=Warm AND Time=AM Peak,Congestion=Medium,0.0093,0.6775,2.7086
+Temp=Freezing AND Time=Late Evening AND Weather=Cloudy,Congestion=Medium,0.0054,0.6758,2.7021
+Temp=Mild AND Time=Late Evening,Congestion=Medium,0.0195,0.6758,2.7018
+Day=Weekday AND Temp=Freezing AND Time=PM Peak,Congestion=Severe,0.0165,0.672,2.6874
+Day=Weekday AND Temp=Mild AND Time=Late Evening,Congestion=Medium,0.0133,0.6679,2.6704
+Temp=Mild AND Time=Late Evening AND Weather=Clear,Congestion=Medium,0.0072,0.6659,2.6624
+Temp=Freezing AND Time=Late Evening,Congestion=Medium,0.0164,0.665,2.6588
+Day=Weekend AND Time=AM Peak AND Weather=Clear,Congestion=Medium,0.0105,0.6625,2.6488
+Day=Weekday AND Temp=Freezing AND Time=Late Evening,Congestion=Medium,0.0111,0.6618,2.6458
+Temp=Freezing AND Time=Midday AND Weather=Cloudy,Congestion=High,0.0141,0.6605,2.6405
+Time=AM Peak AND Weather=Rain,Congestion=Severe,0.0125,0.6602,2.6399
+Temp=Freezing AND Time=Midday AND Weather=Clear,Congestion=High,0.0092,0.6602,2.6392
+Day=Weekend AND Temp=Mild AND Time=AM Peak,Congestion=Medium,0.0114,0.6586,2.6331
+Temp=Mild AND Time=Midday AND Weather=Rain,Congestion=High,0.0073,0.6578,2.6299
+Temp=Mild AND Time=AM Peak AND Weather=LowVisibility,Congestion=Severe,0.0064,0.6557,2.6221
+Time=Midday AND Weather=LowVisibility,Congestion=High,0.0088,0.655,2.6187
+Day=Weekend AND Time=AM Peak,Congestion=Medium,0.0304,0.644,2.5749
+Temp=Mild AND Time=AM Peak,Congestion=Severe,0.0386,0.6436,2.5738
+Time=AM Peak AND Weather=LowVisibility,Congestion=Severe,0.0157,0.6431,2.5719
+Temp=Mild AND Time=Midday AND Weather=Clear,Congestion=High,0.0097,0.6426,2.569
+Day=Weekday AND Time=Midday AND Weather=LowVisibility,Congestion=High,0.0058,0.6396,2.5568
+Time=Midday,Congestion=High,0.1326,0.638,2.5505
+Temp=Mild AND Time=AM Peak AND Weather=Cloudy,Congestion=Severe,0.0127,0.6322,2.5282
+Day=Weekend AND Time=AM Peak AND Weather=Cloudy,Congestion=Medium,0.0097,0.6318,2.5261
+Time=Midday AND Weather=Clear,Congestion=High,0.038,0.6314,2.5244
+Temp=Warm AND Time=Midday,Congestion=High,0.0562,0.6297,2.5175
+Temp=Mild AND Time=AM Peak AND Weather=Clear,Congestion=Severe,0.0112,0.6245,2.4973
+Temp=Warm AND Time=Midday AND Weather=Cloudy,Congestion=High,0.0246,0.6226,2.4889
+Day=Weekday AND Time=Midday AND Weather=Rain,Congestion=High,0.0108,0.6211,2.4829
+Time=Midday AND Weather=Cloudy,Congestion=High,0.0564,0.6178,2.47
+Temp=Mild AND Time=Midday,Congestion=High,0.0409,0.6169,2.4662
+Temp=Warm AND Time=Midday AND Weather=Clear,Congestion=High,0.0192,0.6133,2.4516
+Temp=Warm AND Time=AM Peak AND Weather=Rain,Congestion=Severe,0.0054,0.6117,2.4463
+Day=Weekend AND Temp=Freezing AND Time=AM Peak,Congestion=Medium,0.0097,0.6003,2.4001
+Day=Weekday AND Time=PM Peak AND Weather=Severe(Snow/Storm),Congestion=Severe,0.0061,0.5956,2.3819
+Time=AM Peak,Congestion=Severe,0.0968,0.5877,2.35
+Temp=Mild AND Time=PM Peak AND Weather=Cloudy,Congestion=Severe,0.0142,0.5873,2.3487
+Temp=Warm AND Time=AM Peak,Congestion=Severe,0.0284,0.5869,2.3471
+Time=AM Peak AND Weather=Cloudy,Congestion=Severe,0.0319,0.5843,2.3365
+Temp=Mild AND Time=Midday AND Weather=Cloudy,Congestion=High,0.0177,0.5816,2.3252
+Day=Weekday AND Time=Midday,Congestion=High,0.0825,0.5805,2.3207
+Time=AM Peak AND Weather=Clear,Congestion=Severe,0.029,0.578,2.3112
+Temp=Warm AND Time=AM Peak AND Weather=Clear,Congestion=Severe,0.0088,0.5754,2.3008
+Temp=Freezing AND Time=AM Peak AND Weather=Cloudy,Congestion=Severe,0.0118,0.5731,2.2919
+Day=Weekend AND Temp=Warm AND Weather=Cloudy,Congestion=High,0.023,0.5705,2.2806
+Temp=Mild AND Time=PM Peak,Congestion=Severe,0.0278,0.5675,2.2695
+Day=Weekday AND Temp=Mild AND Time=Midday,Congestion=High,0.0258,0.5615,2.2448
+Day=Weekday AND Time=Midday AND Weather=Clear,Congestion=High,0.0227,0.5607,2.2416
+Temp=Mild AND Time=PM Peak AND Weather=Rain,Congestion=Severe,0.0052,0.5603,2.2407
+Temp=Warm AND Time=PM Peak AND Weather=Cloudy,Congestion=Severe,0.0211,0.5578,2.2306
+Time=PM Peak AND Weather=Cloudy,Congestion=Severe,0.0441,0.5575,2.2294
+Temp=Mild AND Time=PM Peak AND Weather=Clear,Congestion=Severe,0.0054,0.5564,2.225
+Time=PM Peak AND Weather=Rain,Congestion=Severe,0.0112,0.549,2.1953
+Day=Weekday AND Time=Midday AND Weather=Cloudy,Congestion=High,0.034,0.547,2.1866
+Temp=Warm AND Time=PM Peak,Congestion=Severe,0.0431,0.5403,2.1606
+Temp=Warm AND Time=PM Peak AND Weather=Clear,Congestion=Severe,0.0139,0.5393,2.1568
+Day=Weekday AND Temp=Warm AND Time=Midday,Congestion=High,0.0329,0.5379,2.1503
+Temp=Warm AND Time=PM Peak AND Weather=Rain,Congestion=Severe,0.0058,0.5353,2.1406
+Time=PM Peak,Congestion=Severe,0.0883,0.5339,2.135
+Temp=Warm AND Time=AM Peak AND Weather=Cloudy,Congestion=Severe,0.0074,0.5318,2.1266
+Temp=Freezing AND Time=AM Peak AND Weather=Clear,Congestion=Severe,0.009,0.5312,2.1242
+Temp=Freezing AND Time=AM Peak,Congestion=Severe,0.0298,0.5288,2.1148
+Time=PM Peak AND Weather=Clear,Congestion=Severe,0.0238,0.5267,2.1063
+Temp=Freezing AND Time=PM Peak AND Weather=Cloudy,Congestion=Severe,0.0089,0.515,2.0595
