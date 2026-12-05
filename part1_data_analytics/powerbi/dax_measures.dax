@@ -1,0 +1,16 @@
+// DAX measures for the Traffic Intelligence dashboard (table name: Traffic)
+
+Total Hours Analysed = COUNTROWS ( Traffic )
+
+Distinct Hours = DISTINCTCOUNT ( Traffic[date_time] )
+
+Average Traffic Volume = AVERAGE ( Traffic[traffic_volume] )
+
+Average Temperature (C) = AVERAGE ( Traffic[Temperature (C)] )
+
+Congestion Rate = DIVIDE ( CALCULATE ( COUNTROWS ( Traffic ), Traffic[traffic_volume] > 5500 ), COUNTROWS ( Traffic ) )
+
+// Weather impact (4.2C): gap between the weather types with the highest and lowest average volume
+Weather Max Avg = MAXX ( VALUES ( Traffic[weather_main] ), [Average Traffic Volume] )
+Weather Min Avg = MINX ( VALUES ( Traffic[weather_main] ), [Average Traffic Volume] )
+Weather Avg Gap = [Weather Max Avg] - [Weather Min Avg]
