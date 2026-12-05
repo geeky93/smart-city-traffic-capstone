@@ -1,0 +1,13 @@
+batch,rows,mae,expected_mae,mae_ratio,psi_temp_c,psi_weather,psi_volume,mean_bias,status,reason,batch_type
+2018-01,742,299.5,215.4,1.391,0.043,0.291,0.018,18.3,ALERT,prediction error drift: MAE 300 is 1.39x expected,production
+2018-02,672,243.9,215.4,1.133,0.13,0.305,0.01,-21.0,PASS,within thresholds,production
+2018-03,733,217.3,215.4,1.009,0.535,0.281,0.029,6.5,PASS,within thresholds,production
+2018-04,720,302.3,215.4,1.404,0.578,0.573,0.023,106.4,ALERT,prediction error drift: MAE 302 is 1.40x expected,production
+2018-05,743,183.9,215.4,0.854,0.536,0.137,0.006,41.1,PASS,within thresholds,production
+2018-06,719,162.3,215.4,0.754,0.259,0.06,0.003,14.9,PASS,within thresholds,production
+2018-07,744,183.8,215.4,0.853,0.021,0.056,0.032,-16.4,PASS,within thresholds,production
+2018-08,740,167.9,215.4,0.779,0.142,0.273,0.032,-5.6,PASS,within thresholds,production
+2018-09,720,180.0,215.4,0.836,0.105,0.23,0.021,4.8,PASS,within thresholds,production
+S1 sensor degradation (Sep-18),720,461.0,215.4,2.141,0.105,0.23,0.093,334.4,ALERT,prediction error drift: MAE 461 is 2.14x expected,stress test
+S2 heatwave +8C (Jul-18),744,190.1,215.4,0.883,3.46,0.056,0.032,-4.1,ALERT,temperature distribution drift (PSI 3.46 > 1.13),stress test
+S3 weather feed relabel (Aug-18),740,167.7,215.4,0.779,0.142,2.571,0.032,-7.2,ALERT,weather mix distribution drift (PSI 2.57 > 1.51),stress test

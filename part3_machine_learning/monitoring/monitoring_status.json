@@ -1,0 +1,22 @@
+{
+  "generated": "2026-12-05T17:19:12",
+  "model": "v3_lightgbm (@champion)",
+  "overall_production_status": "ALERT",
+  "production_alerts": [
+    "2018-01",
+    "2018-04"
+  ],
+  "stress_tests_detected": [
+    "S1 sensor degradation (Sep-18)",
+    "S2 heatwave +8C (Jul-18)",
+    "S3 weather feed relabel (Aug-18)"
+  ],
+  "thresholds": {
+    "mae_ratio": 1.25,
+    "psi": {
+      "psi_temp_c": 1.129,
+      "psi_weather": 1.507,
+      "psi_volume": 0.25
+    }
+  }
+}
