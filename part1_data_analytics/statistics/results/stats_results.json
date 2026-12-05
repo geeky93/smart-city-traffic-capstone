@@ -1,0 +1,177 @@
+{
+  "descriptive_raw": {
+    "n": 48204,
+    "mean": 3259.82,
+    "median": 3380.0,
+    "std_sample": 1986.86,
+    "variance_sample": 3947615.32,
+    "min": 0,
+    "max": 7280,
+    "range": 7280,
+    "q1": 1193.0,
+    "q3": 4933.0,
+    "iqr": 3740.0,
+    "coef_of_variation_pct": 61.0,
+    "skewness": -0.089
+  },
+  "descriptive_one_row_per_hour": {
+    "n": 40575,
+    "mean": 3290.65,
+    "median": 3427.0,
+    "std_sample": 1984.77,
+    "variance_sample": 3939323.5,
+    "min": 0,
+    "max": 7280,
+    "range": 7280,
+    "q1": 1248.5,
+    "q3": 4952.0,
+    "iqr": 3703.5,
+    "coef_of_variation_pct": 60.3,
+    "skewness": -0.107
+  },
+  "correlation": {
+    "n_used": 48194,
+    "excluded_zero_kelvin_rows": 10,
+    "pearson_r": 0.1323,
+    "pearson_p_value": 4.711844607327639e-187,
+    "pearson_r_95ci": [
+      0.1235,
+      0.1411
+    ],
+    "r_squared": 0.0175,
+    "spearman_rho": 0.1326,
+    "spearman_p_value": 6.804941254152572e-188,
+    "pearson_r_with_zero_kelvin_rows": 0.1303,
+    "within_hour_r_median": 0.115,
+    "within_hour_r_by_hour": {
+      "0": 0.139,
+      "1": 0.129,
+      "2": 0.096,
+      "3": 0.117,
+      "4": 0.097,
+      "5": 0.103,
+      "6": 0.07,
+      "7": 0.068,
+      "8": 0.108,
+      "9": 0.097,
+      "10": 0.187,
+      "11": 0.185,
+      "12": 0.155,
+      "13": 0.113,
+      "14": 0.116,
+      "15": 0.104,
+      "16": 0.1,
+      "17": 0.091,
+      "18": 0.196,
+      "19": 0.347,
+      "20": 0.394,
+      "21": 0.182,
+      "22": 0.05,
+      "23": 0.13
+    }
+  },
+  "probability": {
+    "n": 48204,
+    "congestion_threshold": 5500,
+    "P(Congestion)": 0.1473,
+    "P(Clear)": 0.2778,
+    "P(Congestion AND Clear)": 0.0366,
+    "P(Clear | Congestion)": 0.2483,
+    "P(Congestion | Clear)": 0.1317,
+    "P(High Temp)": 0.2438,
+    "P(High Temp | Congestion)": 0.263,
+    "P(Congestion | High Temp)": 0.1589,
+    "P(Congestion) x P(Clear)": 0.0409,
+    "independence_gap": -0.0043,
+    "lift_congestion_clear": 0.8938,
+    "independent_exact": false,
+    "chi2_congestion_vs_clear": 35.92,
+    "chi2_p_value": 2.0588343402265796e-09,
+    "odds_ratio_table": {
+      "clear_congested": 1763,
+      "clear_not": 11628,
+      "cloudy_congested": 2592,
+      "cloudy_not": 12572
+    },
+    "odds_congestion_clear": 0.1516,
+    "odds_congestion_cloudy": 0.2062,
+    "odds_ratio_clear_vs_cloudy": 0.7354,
+    "odds_ratio_95ci": [
+      0.6887,
+      0.7852
+    ],
+    "odds_ratio_clear_vs_cloudy_adjusted_for_hour": 1.0059,
+    "P(Clear | 00-05h)": 0.3207,
+    "P(Clear | 07-08h and 16-17h)": 0.2281,
+    "P(Congestion | hour 7-8 and 16-17, weekday)": 0.8072,
+    "P(Congestion | weekend)": 0.0036
+  },
+  "weather_table": [
+    {
+      "weather_main": "Clouds",
+      "hours": 15164,
+      "avg_volume": 3618.4,
+      "p_congestion": 0.1709
+    },
+    {
+      "weather_main": "Haze",
+      "hours": 1360,
+      "avg_volume": 3502.1,
+      "p_congestion": 0.1272
+    },
+    {
+      "weather_main": "Rain",
+      "hours": 5672,
+      "avg_volume": 3317.9,
+      "p_congestion": 0.152
+    },
+    {
+      "weather_main": "Drizzle",
+      "hours": 1821,
+      "avg_volume": 3290.7,
+      "p_congestion": 0.1543
+    },
+    {
+      "weather_main": "Smoke",
+      "hours": 20,
+      "avg_volume": 3237.6,
+      "p_congestion": 0.15
+    },
+    {
+      "weather_main": "Clear",
+      "hours": 13391,
+      "avg_volume": 3055.9,
+      "p_congestion": 0.1317
+    },
+    {
+      "weather_main": "Snow",
+      "hours": 2876,
+      "avg_volume": 3016.8,
+      "p_congestion": 0.0953
+    },
+    {
+      "weather_main": "Thunderstorm",
+      "hours": 1034,
+      "avg_volume": 3001.6,
+      "p_congestion": 0.1364
+    },
+    {
+      "weather_main": "Mist",
+      "hours": 5950,
+      "avg_volume": 2933.0,
+      "p_congestion": 0.1444
+    },
+    {
+      "weather_main": "Fog",
+      "hours": 912,
+      "avg_volume": 2703.7,
+      "p_congestion": 0.1667
+    },
+    {
+      "weather_main": "Squall",
+      "hours": 4,
+      "avg_volume": 2061.8,
+      "p_congestion": 0.0
+    }
+  ]
+}
