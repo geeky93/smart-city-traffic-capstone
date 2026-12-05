@@ -1,41 +1,41 @@
-2026-12-05 17:14:46,575 | INFO     | common | load_features | Loaded Part 2 features: 40575 rows x 52 columns
-2026-12-05 17:14:46,600 | WARNING  | common | load_features | Excluded 18 hour(s) flagged as sensor anomalies in Part 2 from modelling
-2026-12-05 17:14:46,603 | INFO     | common | add_proxy_label | Proxy label high_risk created: 3192 positives (7.9% of 40557 hours)
-2026-12-05 17:14:46,646 | INFO     | deep_learning | build_windows | Built 28764 complete 24h windows out of 40557 target hours (gaps excluded)
-2026-12-05 17:14:49,198 | INFO     | deep_learning | train_lstm | Epoch 01  train RMSE 1392.8  validation MAE 590.2
-2026-12-05 17:14:49,857 | INFO     | deep_learning | train_lstm | Epoch 02  train RMSE 689.2  validation MAE 429.0
-2026-12-05 17:14:50,526 | INFO     | deep_learning | train_lstm | Epoch 03  train RMSE 540.4  validation MAE 345.5
-2026-12-05 17:14:51,181 | INFO     | deep_learning | train_lstm | Epoch 04  train RMSE 494.9  validation MAE 324.6
-2026-12-05 17:14:51,870 | INFO     | deep_learning | train_lstm | Epoch 05  train RMSE 461.5  validation MAE 296.6
-2026-12-05 17:14:52,488 | INFO     | deep_learning | train_lstm | Epoch 06  train RMSE 436.7  validation MAE 291.3
-2026-12-05 17:14:53,125 | INFO     | deep_learning | train_lstm | Epoch 07  train RMSE 418.9  validation MAE 278.9
-2026-12-05 17:14:53,742 | INFO     | deep_learning | train_lstm | Epoch 08  train RMSE 406.8  validation MAE 258.3
-2026-12-05 17:14:54,438 | INFO     | deep_learning | train_lstm | Epoch 09  train RMSE 397.2  validation MAE 243.3
-2026-12-05 17:14:55,080 | INFO     | deep_learning | train_lstm | Epoch 10  train RMSE 376.1  validation MAE 267.4
-2026-12-05 17:14:55,708 | INFO     | deep_learning | train_lstm | Epoch 11  train RMSE 372.1  validation MAE 231.7
-2026-12-05 17:14:56,359 | INFO     | deep_learning | train_lstm | Epoch 12  train RMSE 366.1  validation MAE 241.3
-2026-12-05 17:14:57,085 | INFO     | deep_learning | train_lstm | Epoch 13  train RMSE 362.8  validation MAE 247.4
-2026-12-05 17:14:57,737 | INFO     | deep_learning | train_lstm | Epoch 14  train RMSE 353.7  validation MAE 230.3
-2026-12-05 17:14:58,391 | INFO     | deep_learning | train_lstm | Epoch 15  train RMSE 346.5  validation MAE 228.1
-2026-12-05 17:14:59,051 | INFO     | deep_learning | train_lstm | Epoch 16  train RMSE 344.4  validation MAE 241.4
-2026-12-05 17:14:59,754 | INFO     | deep_learning | train_lstm | Epoch 17  train RMSE 339.1  validation MAE 224.4
-2026-12-05 17:15:00,428 | INFO     | deep_learning | train_lstm | Epoch 18  train RMSE 334.9  validation MAE 224.3
-2026-12-05 17:15:01,109 | INFO     | deep_learning | train_lstm | Epoch 19  train RMSE 332.4  validation MAE 220.2
-2026-12-05 17:15:01,747 | INFO     | deep_learning | train_lstm | Epoch 20  train RMSE 329.1  validation MAE 209.4
-2026-12-05 17:15:02,394 | INFO     | deep_learning | train_lstm | Epoch 21  train RMSE 324.0  validation MAE 205.5
-2026-12-05 17:15:03,042 | INFO     | deep_learning | train_lstm | Epoch 22  train RMSE 330.6  validation MAE 204.6
-2026-12-05 17:15:03,706 | INFO     | deep_learning | train_lstm | Epoch 23  train RMSE 326.0  validation MAE 199.8
-2026-12-05 17:15:04,370 | INFO     | deep_learning | train_lstm | Epoch 24  train RMSE 317.5  validation MAE 195.8
-2026-12-05 17:15:05,036 | INFO     | deep_learning | train_lstm | Epoch 25  train RMSE 313.6  validation MAE 194.4
-2026-12-05 17:15:05,707 | INFO     | deep_learning | train_lstm | Epoch 26  train RMSE 315.0  validation MAE 194.2
-2026-12-05 17:15:06,397 | INFO     | deep_learning | train_lstm | Epoch 27  train RMSE 314.7  validation MAE 203.0
-2026-12-05 17:15:07,081 | INFO     | deep_learning | train_lstm | Epoch 28  train RMSE 310.3  validation MAE 201.6
-2026-12-05 17:15:07,733 | INFO     | deep_learning | train_lstm | Epoch 29  train RMSE 308.7  validation MAE 209.4
-2026-12-05 17:15:08,373 | INFO     | deep_learning | train_lstm | Epoch 30  train RMSE 313.9  validation MAE 199.7
-2026-12-05 17:15:09,005 | INFO     | deep_learning | train_lstm | Epoch 31  train RMSE 305.9  validation MAE 208.9
-2026-12-05 17:15:09,006 | INFO     | deep_learning | train_lstm | Early stopping at epoch 31 (best validation MAE 194.4)
-2026-12-05 17:15:12,054 | INFO     | deep_learning | main | LSTM fp32 test MAE 165.3 RMSE 248.0 R2 0.9842 (22s training)
-2026-12-05 17:15:12,364 | INFO     | deep_learning | main | Quantised LSTM: size 0.102 -> 0.032 MB, latency 4.7 -> 9.3 ms, MAE 165.3 -> 174.9
-2026-12-05 17:15:14,266 | INFO     | deep_learning | main | LightGBM comparator test MAE 142.4 R2 0.9875
-2026-12-05 17:15:27,016 | INFO     | deep_learning | shap_explanations | SHAP explanations saved (summary plots for both models and one local waterfall)
-2026-12-05 17:15:27,018 | INFO     | deep_learning | main | Deep learning, explainability and quantisation complete
+2026-12-05 17:20:40,022 | INFO     | common | load_features | Loaded Part 2 features: 40575 rows x 52 columns
+2026-12-05 17:20:40,049 | WARNING  | common | load_features | Excluded 18 hour(s) flagged as sensor anomalies in Part 2 from modelling
+2026-12-05 17:20:40,051 | INFO     | common | add_proxy_label | Proxy label high_risk created: 3192 positives (7.9% of 40557 hours)
+2026-12-05 17:20:40,099 | INFO     | deep_learning | build_windows | Built 28764 complete 24h windows out of 40557 target hours (gaps excluded)
+2026-12-05 17:20:42,623 | INFO     | deep_learning | train_lstm | Epoch 01  train RMSE 1392.8  validation MAE 590.2
+2026-12-05 17:20:43,224 | INFO     | deep_learning | train_lstm | Epoch 02  train RMSE 689.2  validation MAE 429.0
+2026-12-05 17:20:43,809 | INFO     | deep_learning | train_lstm | Epoch 03  train RMSE 540.4  validation MAE 345.5
+2026-12-05 17:20:44,460 | INFO     | deep_learning | train_lstm | Epoch 04  train RMSE 494.9  validation MAE 324.6
+2026-12-05 17:20:45,080 | INFO     | deep_learning | train_lstm | Epoch 05  train RMSE 461.5  validation MAE 296.6
+2026-12-05 17:20:45,680 | INFO     | deep_learning | train_lstm | Epoch 06  train RMSE 436.7  validation MAE 291.3
+2026-12-05 17:20:46,273 | INFO     | deep_learning | train_lstm | Epoch 07  train RMSE 418.9  validation MAE 278.9
+2026-12-05 17:20:46,913 | INFO     | deep_learning | train_lstm | Epoch 08  train RMSE 406.8  validation MAE 258.3
+2026-12-05 17:20:47,557 | INFO     | deep_learning | train_lstm | Epoch 09  train RMSE 397.2  validation MAE 243.3
+2026-12-05 17:20:48,200 | INFO     | deep_learning | train_lstm | Epoch 10  train RMSE 376.1  validation MAE 267.4
+2026-12-05 17:20:48,889 | INFO     | deep_learning | train_lstm | Epoch 11  train RMSE 372.1  validation MAE 231.7
+2026-12-05 17:20:49,646 | INFO     | deep_learning | train_lstm | Epoch 12  train RMSE 366.1  validation MAE 241.3
+2026-12-05 17:20:50,346 | INFO     | deep_learning | train_lstm | Epoch 13  train RMSE 362.8  validation MAE 247.4
+2026-12-05 17:20:51,036 | INFO     | deep_learning | train_lstm | Epoch 14  train RMSE 353.7  validation MAE 230.3
+2026-12-05 17:20:51,719 | INFO     | deep_learning | train_lstm | Epoch 15  train RMSE 346.5  validation MAE 228.1
+2026-12-05 17:20:52,365 | INFO     | deep_learning | train_lstm | Epoch 16  train RMSE 344.4  validation MAE 241.4
+2026-12-05 17:20:52,943 | INFO     | deep_learning | train_lstm | Epoch 17  train RMSE 339.1  validation MAE 224.4
+2026-12-05 17:20:53,513 | INFO     | deep_learning | train_lstm | Epoch 18  train RMSE 334.9  validation MAE 224.3
+2026-12-05 17:20:54,086 | INFO     | deep_learning | train_lstm | Epoch 19  train RMSE 332.4  validation MAE 220.2
+2026-12-05 17:20:54,672 | INFO     | deep_learning | train_lstm | Epoch 20  train RMSE 329.1  validation MAE 209.4
+2026-12-05 17:20:55,263 | INFO     | deep_learning | train_lstm | Epoch 21  train RMSE 324.0  validation MAE 205.5
+2026-12-05 17:20:55,849 | INFO     | deep_learning | train_lstm | Epoch 22  train RMSE 330.6  validation MAE 204.6
+2026-12-05 17:20:56,425 | INFO     | deep_learning | train_lstm | Epoch 23  train RMSE 326.0  validation MAE 199.8
+2026-12-05 17:20:57,009 | INFO     | deep_learning | train_lstm | Epoch 24  train RMSE 317.5  validation MAE 195.8
+2026-12-05 17:20:57,561 | INFO     | deep_learning | train_lstm | Epoch 25  train RMSE 313.6  validation MAE 194.4
+2026-12-05 17:20:58,102 | INFO     | deep_learning | train_lstm | Epoch 26  train RMSE 315.0  validation MAE 194.2
+2026-12-05 17:20:58,639 | INFO     | deep_learning | train_lstm | Epoch 27  train RMSE 314.7  validation MAE 203.0
+2026-12-05 17:20:59,176 | INFO     | deep_learning | train_lstm | Epoch 28  train RMSE 310.3  validation MAE 201.6
+2026-12-05 17:20:59,707 | INFO     | deep_learning | train_lstm | Epoch 29  train RMSE 308.7  validation MAE 209.4
+2026-12-05 17:21:00,267 | INFO     | deep_learning | train_lstm | Epoch 30  train RMSE 313.9  validation MAE 199.7
+2026-12-05 17:21:00,853 | INFO     | deep_learning | train_lstm | Epoch 31  train RMSE 305.9  validation MAE 208.9
+2026-12-05 17:21:00,853 | INFO     | deep_learning | train_lstm | Early stopping at epoch 31 (best validation MAE 194.4)
+2026-12-05 17:21:03,704 | INFO     | deep_learning | main | LSTM fp32 test MAE 165.3 RMSE 248.0 R2 0.9842 (20s training)
+2026-12-05 17:21:03,940 | INFO     | deep_learning | main | Quantised LSTM: size 0.102 -> 0.032 MB, latency 5.1 -> 6.7 ms, MAE 165.3 -> 174.9
+2026-12-05 17:21:05,933 | INFO     | deep_learning | main | LightGBM comparator test MAE 142.4 R2 0.9875
+2026-12-05 17:21:18,968 | INFO     | deep_learning | shap_explanations | SHAP explanations saved (summary plots for both models and one local waterfall)
+2026-12-05 17:21:18,970 | INFO     | deep_learning | main | Deep learning, explainability and quantisation complete

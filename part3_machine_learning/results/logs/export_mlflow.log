@@ -1,0 +1,2 @@
+2026-12-05 17:21:29,446 | INFO     | export_mlflow_summary | main | Exported 15 runs from 5 experiments
+2026-12-05 17:21:29,510 | INFO     | export_mlflow_summary | main | Wrote /home/claude/smart-city-traffic-capstone/part3_machine_learning/mlflow/MODEL_VERSIONS.md

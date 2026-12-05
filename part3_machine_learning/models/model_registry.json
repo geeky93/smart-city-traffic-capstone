@@ -52,7 +52,7 @@
         "mape_daytime_pct": 17.5537,
         "train_seconds": 0.02,
         "model_size_mb": 0.0,
-        "run_id": "7660973258274e8896587e9520265202"
+        "run_id": "d47d79fea02f45259dafce61b9a29478"
       },
       {
         "model": "v2_random_forest",
@@ -60,9 +60,9 @@
         "rmse": 371.1565,
         "r2": 0.9647,
         "mape_daytime_pct": 7.972,
-        "train_seconds": 3.52,
+        "train_seconds": 3.57,
         "model_size_mb": 9.33,
-        "run_id": "db44f5b018ee4d18b4aef7df8375a70f"
+        "run_id": "33b5da63615143ecb3d7af992de2c0bd"
       },
       {
         "model": "v3_lightgbm",
@@ -70,9 +70,9 @@
         "rmse": 361.8977,
         "r2": 0.9664,
         "mape_daytime_pct": 7.8153,
-        "train_seconds": 0.5,
+        "train_seconds": 0.52,
         "model_size_mb": 0.38,
-        "run_id": "7c163312e70341ea99119c30c734e306"
+        "run_id": "22b75fe6534848aab1cf33eea3f3e7bd"
       }
     ]
   },
@@ -88,9 +88,9 @@
         "f1": 0.8732,
         "roc_auc": 0.9963,
         "pr_auc": 0.9438,
-        "train_seconds": 0.08,
+        "train_seconds": 0.07,
         "model_size_mb": 0.0,
-        "run_id": "f4a385e76dbe4c98858e53b04b268acb"
+        "run_id": "6a51a68b905d46f2bf6d1552d70d5f6a"
       },
       {
         "model": "v2_random_forest",
@@ -100,9 +100,9 @@
         "f1": 0.9283,
         "roc_auc": 0.9977,
         "pr_auc": 0.971,
-        "train_seconds": 1.03,
+        "train_seconds": 1.21,
         "model_size_mb": 2.3,
-        "run_id": "c8d05ffda88f46d7ba017c92eeb7fbce"
+        "run_id": "30b468e1de644cc481d4d25ff501b9c6"
       },
       {
         "model": "v3_lightgbm",
@@ -112,9 +112,9 @@
         "f1": 0.9246,
         "roc_auc": 0.9972,
         "pr_auc": 0.9571,
-        "train_seconds": 1.2,
+        "train_seconds": 1.11,
         "model_size_mb": 1.38,
-        "run_id": "4d133effe0c24686a4ca41f593fa8ea3"
+        "run_id": "f1dd32918ae6477f973c7a36cd433ed5"
       }
     ]
   }

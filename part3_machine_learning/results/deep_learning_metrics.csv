@@ -2,6 +2,6 @@ model,mae,rmse,r2,train_seconds,model_size_mb,latency_ms_per_512
 naive_persistence_t-1,588.4197,814.4268,0.8299,,,
 seasonal_naive_t-24,567.2678,1033.2399,0.7262,,,
 task1_champion_no_lags,216.5004,364.7769,0.9659,,,
-lstm_fp32,165.2943,248.0179,0.9842,21.6,0.102,4.72
-lstm_int8_quantised,174.8799,255.9075,0.9832,,0.032,9.31
+lstm_fp32,165.2943,248.0179,0.9842,19.9,0.102,5.07
+lstm_int8_quantised,174.8799,255.9075,0.9832,,0.032,6.67
 lightgbm_same_inputs,142.4454,221.1265,0.9875,,,
