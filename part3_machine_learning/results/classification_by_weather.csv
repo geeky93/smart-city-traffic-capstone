@@ -1,0 +1,11 @@
+weather_main,n,positives,recall,false_positive_rate
+Clear,2328.0,0.0,,0.0
+Clouds,1996.0,0.0,,0.0
+Drizzle,34.0,0.0,,0.0
+Fog,112.0,28.0,1.0,0.012
+Haze,120.0,71.0,0.986,0.02
+Mist,388.0,155.0,0.994,0.009
+Rain,769.0,0.0,,0.0
+Smoke,2.0,2.0,1.0,0.0
+Snow,520.0,210.0,0.976,0.216
+Thunderstorm,264.0,131.0,0.992,0.09

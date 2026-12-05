@@ -1,0 +1,121 @@
+{
+  "feature_list": [
+    "hour",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "is_holiday",
+    "is_rush_hour",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week_sin",
+    "day_of_week_cos",
+    "month_sin",
+    "month_cos",
+    "wx_Clear",
+    "wx_Clouds",
+    "wx_Drizzle",
+    "wx_Fog",
+    "wx_Haze",
+    "wx_Mist",
+    "wx_Other",
+    "wx_Rain",
+    "wx_Snow",
+    "wx_Thunderstorm",
+    "weather_severity",
+    "is_precipitation",
+    "is_low_visibility",
+    "is_severe_weather",
+    "temp_c",
+    "rain_1h",
+    "snow_1h",
+    "clouds_all"
+  ],
+  "split": {
+    "train": "2012-10-02..2017-12-31",
+    "test": "2018-01-01..2018-09-30"
+  },
+  "congestion_thresholds": {
+    "q1": 1252.0,
+    "q2": 3429.0,
+    "q3": 4953.0
+  },
+  "regression": {
+    "registered_model": "traffic_volume_regressor",
+    "champion": "v3_lightgbm",
+    "versions": [
+      {
+        "model": "v1_ridge_baseline",
+        "mae": 537.8485,
+        "rmse": 696.3886,
+        "r2": 0.8756,
+        "mape_daytime_pct": 17.5537,
+        "train_seconds": 0.02,
+        "model_size_mb": 0.0,
+        "run_id": "7660973258274e8896587e9520265202"
+      },
+      {
+        "model": "v2_random_forest",
+        "mae": 217.7893,
+        "rmse": 371.1565,
+        "r2": 0.9647,
+        "mape_daytime_pct": 7.972,
+        "train_seconds": 3.52,
+        "model_size_mb": 9.33,
+        "run_id": "db44f5b018ee4d18b4aef7df8375a70f"
+      },
+      {
+        "model": "v3_lightgbm",
+        "mae": 215.3579,
+        "rmse": 361.8977,
+        "r2": 0.9664,
+        "mape_daytime_pct": 7.8153,
+        "train_seconds": 0.5,
+        "model_size_mb": 0.38,
+        "run_id": "7c163312e70341ea99119c30c734e306"
+      }
+    ]
+  },
+  "classification": {
+    "registered_model": "accident_risk_classifier",
+    "champion": "v2_random_forest",
+    "versions": [
+      {
+        "model": "v1_logistic_baseline",
+        "accuracy": 0.9737,
+        "precision": 0.78,
+        "recall": 0.9916,
+        "f1": 0.8732,
+        "roc_auc": 0.9963,
+        "pr_auc": 0.9438,
+        "train_seconds": 0.08,
+        "model_size_mb": 0.0,
+        "run_id": "f4a385e76dbe4c98858e53b04b268acb"
+      },
+      {
+        "model": "v2_random_forest",
+        "accuracy": 0.9861,
+        "precision": 0.8765,
+        "recall": 0.9866,
+        "f1": 0.9283,
+        "roc_auc": 0.9977,
+        "pr_auc": 0.971,
+        "train_seconds": 1.03,
+        "model_size_mb": 2.3,
+        "run_id": "c8d05ffda88f46d7ba017c92eeb7fbce"
+      },
+      {
+        "model": "v3_lightgbm",
+        "accuracy": 0.9856,
+        "precision": 0.8875,
+        "recall": 0.9648,
+        "f1": 0.9246,
+        "roc_auc": 0.9972,
+        "pr_auc": 0.9571,
+        "train_seconds": 1.2,
+        "model_size_mb": 1.38,
+        "run_id": "4d133effe0c24686a4ca41f593fa8ea3"
+      }
+    ]
+  }
+}
