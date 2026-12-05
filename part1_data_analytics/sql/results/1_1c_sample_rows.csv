@@ -1,0 +1,6 @@
+holiday,temp,rain_1h,snow_1h,clouds_all,weather_main,weather_description,date_time,traffic_volume
+None,288.28,0.0,0.0,40,Clouds,scattered clouds,2012-10-02 09:00:00,5545
+None,289.36,0.0,0.0,75,Clouds,broken clouds,2012-10-02 10:00:00,4516
+None,289.58,0.0,0.0,90,Clouds,overcast clouds,2012-10-02 11:00:00,4767
+None,290.13,0.0,0.0,90,Clouds,overcast clouds,2012-10-02 12:00:00,5026
+None,291.14,0.0,0.0,75,Clouds,broken clouds,2012-10-02 13:00:00,4918

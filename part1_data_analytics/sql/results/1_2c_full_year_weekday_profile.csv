@@ -1,0 +1,5 @@
+year,day_type,avg_volume_per_hour,avg_peak_hour_volume
+2016,Weekday,3450.4,5810.3
+2017,Weekday,3627.4,5996.1
+2016,Weekend,2553.8,3084.9
+2017,Weekend,2757.8,3258.7

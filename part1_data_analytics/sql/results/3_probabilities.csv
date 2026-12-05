@@ -1,0 +1,2 @@
+n,n_cong,n_clear,n_cong_clear,p_congestion,p_clear,p_congestion_and_clear,p_cong_times_p_clear,p_clear_given_congestion,p_hightemp_given_congestion,p_hightemp,odds_ratio_clear_vs_cloudy
+48204,7100,13391,1763,0.1473,0.2778,0.0366,0.0409,0.2483,0.263,0.2438,0.7354

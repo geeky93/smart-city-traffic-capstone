@@ -1,0 +1,12 @@
+weather_main,hours,congested_hours,p_congestion_given_weather,avg_volume
+Clouds,15164,2592,0.1709,3618.4
+Haze,1360,173,0.1272,3502.1
+Rain,5672,862,0.152,3317.9
+Drizzle,1821,281,0.1543,3290.7
+Smoke,20,3,0.15,3237.7
+Clear,13391,1763,0.1317,3055.9
+Snow,2876,274,0.0953,3016.8
+Thunderstorm,1034,141,0.1364,3001.6
+Mist,5950,859,0.1444,2933.0
+Fog,912,152,0.1667,2703.7
+Squall,4,0,0.0,2061.8
