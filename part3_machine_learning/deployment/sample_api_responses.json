@@ -1,0 +1,239 @@
+[
+  {
+    "request": {
+      "method": "GET",
+      "path": "/health",
+      "body": null
+    },
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "status": "ok",
+      "regressor": {
+        "name": "traffic_volume_regressor",
+        "champion": "v3_lightgbm",
+        "test_mae": 215.3579,
+        "test_r2": 0.9664
+      },
+      "classifier": {
+        "name": "accident_risk_classifier",
+        "champion": "v2_random_forest",
+        "test_f1": 0.9283,
+        "test_roc_auc": 0.9977
+      }
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/predict/volume",
+      "body": {
+        "date_time": "2018-10-15T08:00:00",
+        "weather_main": "Clear",
+        "temp_c": 9
+      }
+    },
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "date_time": "2018-10-15T08:00:00",
+      "predicted_volume": 5808,
+      "congestion_category": "Severe",
+      "model_version": "traffic_volume_regressor@champion"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/predict/volume",
+      "body": {
+        "date_time": "2018-10-15T08:00:00",
+        "weather_main": "Snow",
+        "temp_c": -5,
+        "snow_1h": 0.5,
+        "clouds_all": 90
+      }
+    },
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "date_time": "2018-10-15T08:00:00",
+      "predicted_volume": 5227,
+      "congestion_category": "Severe",
+      "model_version": "traffic_volume_regressor@champion"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/predict/volume",
+      "body": {
+        "date_time": "2018-10-14T03:00:00",
+        "weather_main": "Clouds",
+        "temp_c": 5
+      }
+    },
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "date_time": "2018-10-14T03:00:00",
+      "predicted_volume": 409,
+      "congestion_category": "Low",
+      "model_version": "traffic_volume_regressor@champion"
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/predict/risk",
+      "body": {
+        "date_time": "2018-10-16T17:00:00",
+        "weather_main": "Fog",
+        "temp_c": 6
+      }
+    },
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "date_time": "2018-10-16T17:00:00",
+      "high_risk_probability": 0.965,
+      "high_risk": true,
+      "note": "Proxy label (High/Severe congestion with severe or low-visibility weather); not an accident prediction."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/predict/risk",
+      "body": {
+        "date_time": "2018-10-16T03:00:00",
+        "weather_main": "Clear",
+        "temp_c": 6
+      }
+    },
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "date_time": "2018-10-16T03:00:00",
+      "high_risk_probability": 0.0,
+      "high_risk": false,
+      "note": "Proxy label (High/Severe congestion with severe or low-visibility weather); not an accident prediction."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/recommend",
+      "body": {
+        "day_type": "weekday",
+        "earliest": 9,
+        "latest": 15
+      }
+    },
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "best_window": "10:00-10:59",
+      "expected_volume": 4480,
+      "category": "High",
+      "avoid_window": "15:00-15:59",
+      "reduction_pct": 20.6,
+      "message": "For a typical weekday journey, consider travelling between 10:00 and 11:00, when traffic is expected to be around 4,480 vehicles per hour (high congestion). Avoid travelling between 15:00 and 16:00, when volumes typically reach 5,639 vehicles per hour (severe); travelling in the recommended window means about 21% less traffic."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/recommend",
+      "body": {
+        "date": "2018-12-24",
+        "weather": "Snow",
+        "temp_c": -8,
+        "earliest": 6,
+        "latest": 20,
+        "duration": 2
+      }
+    },
+    "status": 200,
+    "expected_status": 200,
+    "response": {
+      "best_window": "19:00-20:59",
+      "expected_volume": 2511,
+      "category": "Medium",
+      "avoid_window": "16:00-17:59",
+      "reduction_pct": 52.6,
+      "message": "On Monday 24 December 2018 in snow conditions, consider travelling between 19:00 and 21:00, when traffic is expected to be around 2,511 vehicles per hour (medium congestion). Avoid travelling between 16:00 and 18:00, when volumes typically reach 5,300 vehicles per hour (severe); travelling in the recommended window means about 53% less traffic."
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/predict/volume",
+      "body": {
+        "date_time": "not-a-date",
+        "weather_main": "Clear"
+      }
+    },
+    "status": 422,
+    "expected_status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "datetime_from_date_parsing",
+          "loc": [
+            "body",
+            "date_time"
+          ],
+          "msg": "Input should be a valid datetime or date, invalid character in year",
+          "input": "not-a-date",
+          "ctx": {
+            "error": "invalid character in year"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/predict/volume",
+      "body": {
+        "date_time": "2018-10-15T08:00:00",
+        "weather_main": "Tornado"
+      }
+    },
+    "status": 422,
+    "expected_status": 422,
+    "response": {
+      "detail": [
+        {
+          "type": "literal_error",
+          "loc": [
+            "body",
+            "weather_main"
+          ],
+          "msg": "Input should be 'Clear', 'Clouds', 'Rain', 'Drizzle', 'Snow', 'Mist', 'Fog', 'Haze', 'Thunderstorm', 'Smoke' or 'Squall'",
+          "input": "Tornado",
+          "ctx": {
+            "expected": "'Clear', 'Clouds', 'Rain', 'Drizzle', 'Snow', 'Mist', 'Fog', 'Haze', 'Thunderstorm', 'Smoke' or 'Squall'"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "request": {
+      "method": "POST",
+      "path": "/recommend",
+      "body": {
+        "earliest": 18,
+        "latest": 7
+      }
+    },
+    "status": 422,
+    "expected_status": 422,
+    "response": {
+      "detail": "Require 0 <= earliest <= latest <= 23"
+    }
+  }
+]
