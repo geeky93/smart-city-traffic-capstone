@@ -50,15 +50,22 @@ REG_TARGET = "traffic_volume"
 CLF_TARGET = "high_risk"
 
 
-def setup_logging(log_file: Path, level: int = logging.INFO) -> None:
-    """Configure console + file handlers. Call only from a script's main()."""
+def setup_logging(log_file: Path, level: int = logging.INFO, console_level: int | None = None) -> None:
+    """Configure console + file handlers. Call only from a script's main().
+
+    console_level lets end-user tools (recommender CLI) show only warnings on screen
+    while the full INFO trail still goes to the log file.
+    """
     fmt = logging.Formatter(LOG_FORMAT)
     log_file.parent.mkdir(parents=True, exist_ok=True)
-    handlers = [logging.StreamHandler(sys.stdout), logging.FileHandler(log_file, mode="w", encoding="utf-8")]
+    console = logging.StreamHandler(sys.stderr if console_level else sys.stdout)
+    console.setLevel(console_level or level)
+    file_handler = logging.FileHandler(log_file, mode="a" if console_level else "w", encoding="utf-8")
+    file_handler.setLevel(level)
     root = logging.getLogger()
     root.handlers.clear()
     root.setLevel(level)
-    for h in handlers:
+    for h in (console, file_handler):
         h.setFormatter(fmt)
         root.addHandler(h)
     for noisy in ("matplotlib", "PIL", "mlflow", "alembic", "urllib3", "git", "numba", "shap", "httpx",
