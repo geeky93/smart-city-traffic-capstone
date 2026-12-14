@@ -50,9 +50,9 @@
         "rmse": 696.3886,
         "r2": 0.8756,
         "mape_daytime_pct": 17.5537,
-        "train_seconds": 0.05,
+        "train_seconds": 0.15,
         "model_size_mb": 0.0,
-        "run_id": "975a06bcedc640a999ede63d36b4a269"
+        "run_id": "ef0c59f5a94545aeb9ec45f1669ae75b"
       },
       {
         "model": "v2_random_forest",
@@ -60,9 +60,9 @@
         "rmse": 371.1565,
         "r2": 0.9647,
         "mape_daytime_pct": 7.972,
-        "train_seconds": 4.39,
+        "train_seconds": 5.26,
         "model_size_mb": 9.33,
-        "run_id": "c08de695ff0f449284d43c0ce22bd702"
+        "run_id": "5271d4ec21274143ae132e954d43f874"
       },
       {
         "model": "v3_lightgbm",
@@ -70,9 +70,9 @@
         "rmse": 361.8977,
         "r2": 0.9664,
         "mape_daytime_pct": 7.8153,
-        "train_seconds": 0.69,
+        "train_seconds": 0.7,
         "model_size_mb": 0.38,
-        "run_id": "0a3b6a7d555c42ab8f27b764b114b72c"
+        "run_id": "8144cb0001894098a8e9eaf380f4021d"
       }
     ]
   },
@@ -88,9 +88,9 @@
         "f1": 0.8732,
         "roc_auc": 0.9963,
         "pr_auc": 0.9438,
-        "train_seconds": 0.12,
+        "train_seconds": 0.11,
         "model_size_mb": 0.0,
-        "run_id": "ac44152712264c6793cf19a74789e802"
+        "run_id": "69a8651bdad64fb6a057f64324720d6f"
       },
       {
         "model": "v2_random_forest",
@@ -100,9 +100,9 @@
         "f1": 0.9283,
         "roc_auc": 0.9977,
         "pr_auc": 0.971,
-        "train_seconds": 1.53,
+        "train_seconds": 2.01,
         "model_size_mb": 2.3,
-        "run_id": "fb8e8ae376264a54b758428d64cce642"
+        "run_id": "6cf76de48bd242e9a3bbf48ea790f50d"
       },
       {
         "model": "v3_lightgbm",
@@ -112,9 +112,9 @@
         "f1": 0.9246,
         "roc_auc": 0.9972,
         "pr_auc": 0.9571,
-        "train_seconds": 1.35,
+        "train_seconds": 1.47,
         "model_size_mb": 1.38,
-        "run_id": "b7cb58f1f0a348e68282c6b87aa2441c"
+        "run_id": "f7ac0f3caaec497aaebedb1adff5a6c1"
       }
     ]
   }

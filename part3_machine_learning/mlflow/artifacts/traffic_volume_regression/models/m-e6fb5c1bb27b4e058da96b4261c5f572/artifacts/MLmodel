@@ -1,0 +1,55 @@
+artifact_path: file:///home/claude/smart-city-traffic-capstone/part3_machine_learning/mlflow/artifacts/traffic_volume_regression/models/m-e6fb5c1bb27b4e058da96b4261c5f572/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.13.18
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-e6fb5c1bb27b4e058da96b4261c5f572
+model_size_bytes: 34707
+model_uuid: m-e6fb5c1bb27b4e058da96b4261c5f572
+prompts: null
+run_id: ef0c59f5a94545aeb9ec45f1669ae75b
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "long", "name": "hour", "required": true}, {"type": "long", "name":
+    "day_of_week", "required": true}, {"type": "long", "name": "month", "required":
+    true}, {"type": "long", "name": "is_weekend", "required": true}, {"type": "long",
+    "name": "is_holiday", "required": true}, {"type": "long", "name": "is_rush_hour",
+    "required": true}, {"type": "double", "name": "hour_sin", "required": true}, {"type":
+    "double", "name": "hour_cos", "required": true}, {"type": "double", "name": "day_of_week_sin",
+    "required": true}, {"type": "double", "name": "day_of_week_cos", "required": true},
+    {"type": "double", "name": "month_sin", "required": true}, {"type": "double",
+    "name": "month_cos", "required": true}, {"type": "long", "name": "wx_Clear", "required":
+    true}, {"type": "long", "name": "wx_Clouds", "required": true}, {"type": "long",
+    "name": "wx_Drizzle", "required": true}, {"type": "long", "name": "wx_Fog", "required":
+    true}, {"type": "long", "name": "wx_Haze", "required": true}, {"type": "long",
+    "name": "wx_Mist", "required": true}, {"type": "long", "name": "wx_Other", "required":
+    true}, {"type": "long", "name": "wx_Rain", "required": true}, {"type": "long",
+    "name": "wx_Snow", "required": true}, {"type": "long", "name": "wx_Thunderstorm",
+    "required": true}, {"type": "long", "name": "weather_severity", "required": true},
+    {"type": "long", "name": "is_precipitation", "required": true}, {"type": "long",
+    "name": "is_low_visibility", "required": true}, {"type": "long", "name": "is_severe_weather",
+    "required": true}, {"type": "double", "name": "temp_c", "required": true}, {"type":
+    "double", "name": "rain_1h", "required": true}, {"type": "double", "name": "snow_1h",
+    "required": true}, {"type": "long", "name": "clouds_all", "required": true}]'
+  outputs: '[{"type": "double", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-14 15:09:30.219493'

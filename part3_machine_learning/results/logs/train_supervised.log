@@ -1,19 +1,19 @@
-2026-12-14 10:17:14,234 | INFO     | common | load_features | Loaded Part 2 features: 40575 rows x 52 columns
-2026-12-14 10:17:14,280 | WARNING  | common | load_features | Excluded 18 hour(s) flagged as sensor anomalies in Part 2 from modelling
-2026-12-14 10:17:14,290 | INFO     | common | add_proxy_label | Proxy label high_risk created: 3192 positives (7.9% of 40557 hours)
-2026-12-14 10:17:14,305 | INFO     | common | time_split | Chronological split: train 34024 rows (2012-10-02 to 2017-12-31), test 6533 rows (2018-01-01 to 2018-09-30)
-2026-12-14 10:17:17,390 | INFO     | train_supervised | tune_lgbm_regressor | Tuning config 1 {'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 31, 'min_child_samples': 20} -> validation MAE 276.6
-2026-12-14 10:17:19,544 | INFO     | train_supervised | tune_lgbm_regressor | Tuning config 2 {'n_estimators': 800, 'learning_rate': 0.03, 'num_leaves': 63, 'min_child_samples': 20} -> validation MAE 279.6
-2026-12-14 10:17:22,012 | INFO     | train_supervised | tune_lgbm_regressor | Tuning config 3 {'n_estimators': 600, 'learning_rate': 0.05, 'num_leaves': 127, 'min_child_samples': 40} -> validation MAE 299.2
-2026-12-14 10:17:22,042 | INFO     | train_supervised | tune_lgbm_regressor | Selected LightGBM config {'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 31, 'min_child_samples': 20} (validation MAE 276.6)
-2026-12-14 10:17:31,757 | INFO     | train_supervised | train_regression | Regression v1_ridge_baseline  MAE=537.8 RMSE=696.4 R2=0.8756 (0.1s, 0.0 MB)
-2026-12-14 10:17:41,988 | INFO     | train_supervised | train_regression | Regression v2_random_forest   MAE=217.8 RMSE=371.2 R2=0.9647 (4.4s, 9.3 MB)
-2026-12-14 10:17:48,001 | INFO     | train_supervised | train_regression | Regression v3_lightgbm        MAE=215.4 RMSE=361.9 R2=0.9664 (0.7s, 0.4 MB)
-2026-12-14 10:17:48,014 | INFO     | train_supervised | train_classification | Training positive rate 0.076; scale_pos_weight=12.11
-2026-12-14 10:17:53,279 | INFO     | train_supervised | train_classification | Classifier v1_logistic_baseline   Acc=0.974 P=0.780 R=0.992 F1=0.873 AUC=0.996
-2026-12-14 10:18:00,727 | INFO     | train_supervised | train_classification | Classifier v2_random_forest       Acc=0.986 P=0.876 R=0.987 F1=0.928 AUC=0.998
-2026-12-14 10:18:07,432 | INFO     | train_supervised | train_classification | Classifier v3_lightgbm            Acc=0.986 P=0.888 R=0.965 F1=0.925 AUC=0.997
-2026-12-14 10:18:07,466 | INFO     | train_supervised | set_champion | Registry: traffic_volume_regressor version 3 (v3_lightgbm) set as @champion by mae
-2026-12-14 10:18:07,488 | INFO     | train_supervised | set_champion | Registry: accident_risk_classifier version 2 (v2_random_forest) set as @champion by f1
-2026-12-14 10:18:08,102 | INFO     | train_supervised | plot_results | Saved figures reg_actual_vs_predicted_week.png and clf_roc_confusion.png to /home/claude/smart-city-traffic-capstone/part3_machine_learning/results/figures
-2026-12-14 10:18:08,102 | INFO     | train_supervised | main | Supervised training complete. Champions: regression=v3_lightgbm, classification=v2_random_forest
+2026-12-14 23:09:21,203 | INFO     | common | load_features | Loaded Part 2 features: 40575 rows x 52 columns
+2026-12-14 23:09:21,258 | WARNING  | common | load_features | Excluded 18 hour(s) flagged as sensor anomalies in Part 2 from modelling
+2026-12-14 23:09:21,265 | INFO     | common | add_proxy_label | Proxy label high_risk created: 3192 positives (7.9% of 40557 hours)
+2026-12-14 23:09:21,285 | INFO     | common | time_split | Chronological split: train 34024 rows (2012-10-02 to 2017-12-31), test 6533 rows (2018-01-01 to 2018-09-30)
+2026-12-14 23:09:24,738 | INFO     | train_supervised | tune_lgbm_regressor | Tuning config 1 {'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 31, 'min_child_samples': 20} -> validation MAE 276.6
+2026-12-14 23:09:27,190 | INFO     | train_supervised | tune_lgbm_regressor | Tuning config 2 {'n_estimators': 800, 'learning_rate': 0.03, 'num_leaves': 63, 'min_child_samples': 20} -> validation MAE 279.6
+2026-12-14 23:09:29,943 | INFO     | train_supervised | tune_lgbm_regressor | Tuning config 3 {'n_estimators': 600, 'learning_rate': 0.05, 'num_leaves': 127, 'min_child_samples': 40} -> validation MAE 299.2
+2026-12-14 23:09:29,963 | INFO     | train_supervised | tune_lgbm_regressor | Selected LightGBM config {'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 31, 'min_child_samples': 20} (validation MAE 276.6)
+2026-12-14 23:09:50,649 | INFO     | train_supervised | train_regression | Regression v1_ridge_baseline  MAE=537.8 RMSE=696.4 R2=0.8756 (0.1s, 0.0 MB)
+2026-12-14 23:10:01,879 | INFO     | train_supervised | train_regression | Regression v2_random_forest   MAE=217.8 RMSE=371.2 R2=0.9647 (5.3s, 9.3 MB)
+2026-12-14 23:10:08,163 | INFO     | train_supervised | train_regression | Regression v3_lightgbm        MAE=215.4 RMSE=361.9 R2=0.9664 (0.7s, 0.4 MB)
+2026-12-14 23:10:08,180 | INFO     | train_supervised | train_classification | Training positive rate 0.076; scale_pos_weight=12.11
+2026-12-14 23:10:14,474 | INFO     | train_supervised | train_classification | Classifier v1_logistic_baseline   Acc=0.974 P=0.780 R=0.992 F1=0.873 AUC=0.996
+2026-12-14 23:10:22,769 | INFO     | train_supervised | train_classification | Classifier v2_random_forest       Acc=0.986 P=0.876 R=0.987 F1=0.928 AUC=0.998
+2026-12-14 23:10:30,910 | INFO     | train_supervised | train_classification | Classifier v3_lightgbm            Acc=0.986 P=0.888 R=0.965 F1=0.925 AUC=0.997
+2026-12-14 23:10:30,955 | INFO     | train_supervised | set_champion | Registry: traffic_volume_regressor version 3 (v3_lightgbm) set as @champion by mae
+2026-12-14 23:10:30,983 | INFO     | train_supervised | set_champion | Registry: accident_risk_classifier version 2 (v2_random_forest) set as @champion by f1
+2026-12-14 23:10:31,627 | INFO     | train_supervised | plot_results | Saved figures reg_actual_vs_predicted_week.png and clf_roc_confusion.png to /home/claude/smart-city-traffic-capstone/part3_machine_learning/results/figures
+2026-12-14 23:10:31,627 | INFO     | train_supervised | main | Supervised training complete. Champions: regression=v3_lightgbm, classification=v2_random_forest

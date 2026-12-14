@@ -1,20 +1,20 @@
-2026-12-14 10:19:43,737 | INFO     | common | load_features | Loaded Part 2 features: 40575 rows x 52 columns
-2026-12-14 10:19:43,772 | WARNING  | common | load_features | Excluded 18 hour(s) flagged as sensor anomalies in Part 2 from modelling
-2026-12-14 10:19:43,776 | INFO     | common | add_proxy_label | Proxy label high_risk created: 3192 positives (7.9% of 40557 hours)
-2026-12-14 10:19:43,789 | INFO     | common | time_split | Chronological split: train 34024 rows (2012-10-02 to 2017-12-31), test 6533 rows (2018-01-01 to 2018-09-30)
-2026-12-14 10:19:44,417 | INFO     | monitor | main | Monitoring v3_lightgbm; expected MAE 215.4 from the hold-out evaluation
-2026-12-14 10:19:44,740 | INFO     | monitor | calibrate_psi_thresholds | Calibrated PSI alert thresholds from 44 historical month comparisons: {'psi_temp_c': 1.129, 'psi_weather': 1.507, 'psi_volume': 0.25}
-2026-12-14 10:19:44,767 | WARNING  | monitor | check_batch | ALERT 2018-01: prediction error drift: MAE 300 is 1.39x expected. Requires investigation
-2026-12-14 10:19:44,786 | INFO     | monitor | check_batch | PASS  2018-02: MAE 244 (ratio 1.13), PSI temp 0.13 weather 0.30 volume 0.01
-2026-12-14 10:19:44,803 | INFO     | monitor | check_batch | PASS  2018-03: MAE 217 (ratio 1.01), PSI temp 0.54 weather 0.28 volume 0.03
-2026-12-14 10:19:44,822 | WARNING  | monitor | check_batch | ALERT 2018-04: prediction error drift: MAE 302 is 1.40x expected. Requires investigation
-2026-12-14 10:19:44,840 | INFO     | monitor | check_batch | PASS  2018-05: MAE 184 (ratio 0.85), PSI temp 0.54 weather 0.14 volume 0.01
-2026-12-14 10:19:44,858 | INFO     | monitor | check_batch | PASS  2018-06: MAE 162 (ratio 0.75), PSI temp 0.26 weather 0.06 volume 0.00
-2026-12-14 10:19:44,880 | INFO     | monitor | check_batch | PASS  2018-07: MAE 184 (ratio 0.85), PSI temp 0.02 weather 0.06 volume 0.03
-2026-12-14 10:19:44,897 | INFO     | monitor | check_batch | PASS  2018-08: MAE 168 (ratio 0.78), PSI temp 0.14 weather 0.27 volume 0.03
-2026-12-14 10:19:44,915 | INFO     | monitor | check_batch | PASS  2018-09: MAE 180 (ratio 0.84), PSI temp 0.10 weather 0.23 volume 0.02
-2026-12-14 10:19:44,944 | WARNING  | monitor | check_batch | ALERT S1 sensor degradation (Sep-18): prediction error drift: MAE 461 is 2.14x expected. Requires investigation
-2026-12-14 10:19:44,964 | WARNING  | monitor | check_batch | ALERT S2 heatwave +8C (Jul-18): temperature distribution drift (PSI 3.46 > 1.13). Requires investigation
-2026-12-14 10:19:44,983 | WARNING  | monitor | check_batch | ALERT S3 weather feed relabel (Aug-18): weather mix distribution drift (PSI 2.57 > 1.51). Requires investigation
-2026-12-14 10:19:45,387 | INFO     | monitor | render_dashboard | Dashboard written to /home/claude/smart-city-traffic-capstone/part3_machine_learning/monitoring/monitoring_dashboard.html
-2026-12-14 10:19:46,435 | INFO     | monitor | main | Overall production status: ALERT
+2026-12-14 23:12:23,706 | INFO     | common | load_features | Loaded Part 2 features: 40575 rows x 52 columns
+2026-12-14 23:12:23,743 | WARNING  | common | load_features | Excluded 18 hour(s) flagged as sensor anomalies in Part 2 from modelling
+2026-12-14 23:12:23,747 | INFO     | common | add_proxy_label | Proxy label high_risk created: 3192 positives (7.9% of 40557 hours)
+2026-12-14 23:12:23,759 | INFO     | common | time_split | Chronological split: train 34024 rows (2012-10-02 to 2017-12-31), test 6533 rows (2018-01-01 to 2018-09-30)
+2026-12-14 23:12:24,404 | INFO     | monitor | main | Monitoring v3_lightgbm; expected MAE 215.4 from the hold-out evaluation
+2026-12-14 23:12:24,734 | INFO     | monitor | calibrate_psi_thresholds | Calibrated PSI alert thresholds from 44 historical month comparisons: {'psi_temp_c': 1.129, 'psi_weather': 1.507, 'psi_volume': 0.25}
+2026-12-14 23:12:24,758 | WARNING  | monitor | check_batch | ALERT 2018-01: prediction error drift: MAE 300 is 1.39x expected. Requires investigation
+2026-12-14 23:12:24,773 | INFO     | monitor | check_batch | PASS  2018-02: MAE 244 (ratio 1.13), PSI temp 0.13 weather 0.30 volume 0.01
+2026-12-14 23:12:24,789 | INFO     | monitor | check_batch | PASS  2018-03: MAE 217 (ratio 1.01), PSI temp 0.54 weather 0.28 volume 0.03
+2026-12-14 23:12:24,805 | WARNING  | monitor | check_batch | ALERT 2018-04: prediction error drift: MAE 302 is 1.40x expected. Requires investigation
+2026-12-14 23:12:24,821 | INFO     | monitor | check_batch | PASS  2018-05: MAE 184 (ratio 0.85), PSI temp 0.54 weather 0.14 volume 0.01
+2026-12-14 23:12:24,837 | INFO     | monitor | check_batch | PASS  2018-06: MAE 162 (ratio 0.75), PSI temp 0.26 weather 0.06 volume 0.00
+2026-12-14 23:12:24,854 | INFO     | monitor | check_batch | PASS  2018-07: MAE 184 (ratio 0.85), PSI temp 0.02 weather 0.06 volume 0.03
+2026-12-14 23:12:24,870 | INFO     | monitor | check_batch | PASS  2018-08: MAE 168 (ratio 0.78), PSI temp 0.14 weather 0.27 volume 0.03
+2026-12-14 23:12:24,885 | INFO     | monitor | check_batch | PASS  2018-09: MAE 180 (ratio 0.84), PSI temp 0.10 weather 0.23 volume 0.02
+2026-12-14 23:12:24,909 | WARNING  | monitor | check_batch | ALERT S1 sensor degradation (Sep-18): prediction error drift: MAE 461 is 2.14x expected. Requires investigation
+2026-12-14 23:12:24,926 | WARNING  | monitor | check_batch | ALERT S2 heatwave +8C (Jul-18): temperature distribution drift (PSI 3.46 > 1.13). Requires investigation
+2026-12-14 23:12:24,943 | WARNING  | monitor | check_batch | ALERT S3 weather feed relabel (Aug-18): weather mix distribution drift (PSI 2.57 > 1.51). Requires investigation
+2026-12-14 23:12:25,339 | INFO     | monitor | render_dashboard | Dashboard written to /home/claude/smart-city-traffic-capstone/part3_machine_learning/monitoring/monitoring_dashboard.html
+2026-12-14 23:12:26,350 | INFO     | monitor | main | Overall production status: ALERT

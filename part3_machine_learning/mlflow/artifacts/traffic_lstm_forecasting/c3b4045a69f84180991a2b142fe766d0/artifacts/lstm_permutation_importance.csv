@@ -1,0 +1,23 @@
+input,block,mae_increase,mae_increase_pct
+vol_s (history),history,1125.62,680.98
+hour_cos (history),history,708.08,428.38
+hour_sin (history),history,507.73,307.17
+hour_cos (target hour),target hour,191.05,115.58
+is_weekend (history),history,145.17,87.83
+day_of_week_sin (history),history,126.89,76.76
+day_of_week_sin (target hour),target hour,97.37,58.91
+hour_sin (target hour),target hour,90.58,54.8
+day_of_week_cos (history),history,42.87,25.94
+temp_z (target hour),target hour,35.39,21.41
+temp_z (history),history,34.72,21.0
+day_of_week_cos (target hour),target hour,29.62,17.92
+is_weekend (target hour),target hour,16.91,10.23
+is_holiday (history),history,13.2,7.98
+month_cos (target hour),target hour,8.08,4.89
+sev_s (history),history,4.63,2.8
+is_holiday (target hour),target hour,3.44,2.08
+is_precipitation (history),history,3.31,2.0
+sev_s (target hour),target hour,2.93,1.77
+month_sin (target hour),target hour,1.06,0.64
+is_precipitation (target hour),target hour,0.53,0.32
+is_low_visibility (target hour),target hour,0.27,0.17

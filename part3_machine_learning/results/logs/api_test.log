@@ -1,38 +1,38 @@
-2026-12-14 10:19:41,041 | INFO     | common | load_features | Loaded Part 2 features: 40575 rows x 52 columns
-2026-12-14 10:19:41,079 | WARNING  | common | load_features | Excluded 18 hour(s) flagged as sensor anomalies in Part 2 from modelling
-2026-12-14 10:19:41,083 | INFO     | common | add_proxy_label | Proxy label high_risk created: 3192 positives (7.9% of 40557 hours)
-2026-12-14 10:19:41,120 | INFO     | recommender | __init__ | Recommender ready: champion model loaded, 359 historical profile cells
-2026-12-14 10:19:41,190 | INFO     | _client | _send_single_request | HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
-2026-12-14 10:19:41,190 | INFO     | test_api | main | GET /health -> 200 (expected 200)
-2026-12-14 10:19:41,193 | INFO     | app | predict_volume | POST /predict/volume {'date_time': '2018-10-15T08:00:00', 'weather_main': 'Clear', 'temp_c': 9.0, 'rain_1h': 0.0, 'snow_1h': 0.0, 'clouds_all': 50, 'is_holiday': False}
-2026-12-14 10:19:41,213 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 200 OK"
-2026-12-14 10:19:41,213 | INFO     | test_api | main | POST /predict/volume -> 200 (expected 200)
-2026-12-14 10:19:41,216 | INFO     | app | predict_volume | POST /predict/volume {'date_time': '2018-10-15T08:00:00', 'weather_main': 'Snow', 'temp_c': -5.0, 'rain_1h': 0.0, 'snow_1h': 0.5, 'clouds_all': 90, 'is_holiday': False}
-2026-12-14 10:19:41,229 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 200 OK"
-2026-12-14 10:19:41,230 | INFO     | test_api | main | POST /predict/volume -> 200 (expected 200)
-2026-12-14 10:19:41,232 | INFO     | app | predict_volume | POST /predict/volume {'date_time': '2018-10-14T03:00:00', 'weather_main': 'Clouds', 'temp_c': 5.0, 'rain_1h': 0.0, 'snow_1h': 0.0, 'clouds_all': 50, 'is_holiday': False}
-2026-12-14 10:19:41,244 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 200 OK"
-2026-12-14 10:19:41,244 | INFO     | test_api | main | POST /predict/volume -> 200 (expected 200)
-2026-12-14 10:19:41,247 | INFO     | app | predict_risk | POST /predict/risk {'date_time': '2018-10-16T17:00:00', 'weather_main': 'Fog', 'temp_c': 6.0, 'rain_1h': 0.0, 'snow_1h': 0.0, 'clouds_all': 50, 'is_holiday': False}
-2026-12-14 10:19:41,309 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/risk "HTTP/1.1 200 OK"
-2026-12-14 10:19:41,309 | INFO     | test_api | main | POST /predict/risk -> 200 (expected 200)
-2026-12-14 10:19:41,312 | INFO     | app | predict_risk | POST /predict/risk {'date_time': '2018-10-16T03:00:00', 'weather_main': 'Clear', 'temp_c': 6.0, 'rain_1h': 0.0, 'snow_1h': 0.0, 'clouds_all': 50, 'is_holiday': False}
-2026-12-14 10:19:41,364 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/risk "HTTP/1.1 200 OK"
-2026-12-14 10:19:41,364 | INFO     | test_api | main | POST /predict/risk -> 200 (expected 200)
-2026-12-14 10:19:41,367 | INFO     | app | recommend | POST /recommend {'day_type': 'weekday', 'date': None, 'weather': 'Clear', 'temp_c': None, 'earliest': 9, 'latest': 15, 'duration': 1}
-2026-12-14 10:19:41,385 | INFO     | recommender | recommend | Recommendation for weekday/Clear window 09:00-15:59: best 10:00-10:59 (4480), worst 15:00-15:59 (5639)
-2026-12-14 10:19:41,387 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/recommend "HTTP/1.1 200 OK"
-2026-12-14 10:19:41,387 | INFO     | test_api | main | POST /recommend -> 200 (expected 200)
-2026-12-14 10:19:41,390 | INFO     | app | recommend | POST /recommend {'day_type': 'weekday', 'date': '2018-12-24', 'weather': 'Snow', 'temp_c': -8.0, 'earliest': 6, 'latest': 20, 'duration': 2}
-2026-12-14 10:19:41,420 | INFO     | recommender | recommend | Recommendation for weekday/Snow window 06:00-20:59: best 19:00-20:59 (2511), worst 16:00-17:59 (5300)
-2026-12-14 10:19:41,422 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/recommend "HTTP/1.1 200 OK"
-2026-12-14 10:19:41,422 | INFO     | test_api | main | POST /recommend -> 200 (expected 200)
-2026-12-14 10:19:41,426 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 422 Unprocessable Content"
-2026-12-14 10:19:41,427 | INFO     | test_api | main | POST /predict/volume -> 422 (expected 422)
-2026-12-14 10:19:41,429 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 422 Unprocessable Content"
-2026-12-14 10:19:41,430 | INFO     | test_api | main | POST /predict/volume -> 422 (expected 422)
-2026-12-14 10:19:41,432 | INFO     | app | recommend | POST /recommend {'day_type': 'weekday', 'date': None, 'weather': 'Clear', 'temp_c': None, 'earliest': 18, 'latest': 7, 'duration': 1}
-2026-12-14 10:19:41,432 | ERROR    | app | recommend | Invalid recommendation request: Require 0 <= earliest <= latest <= 23
-2026-12-14 10:19:41,433 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/recommend "HTTP/1.1 422 Unprocessable Content"
-2026-12-14 10:19:41,434 | INFO     | test_api | main | POST /recommend -> 422 (expected 422)
-2026-12-14 10:19:41,435 | INFO     | test_api | main | All 11 API test cases passed
+2026-12-14 23:12:21,043 | INFO     | common | load_features | Loaded Part 2 features: 40575 rows x 52 columns
+2026-12-14 23:12:21,081 | WARNING  | common | load_features | Excluded 18 hour(s) flagged as sensor anomalies in Part 2 from modelling
+2026-12-14 23:12:21,084 | INFO     | common | add_proxy_label | Proxy label high_risk created: 3192 positives (7.9% of 40557 hours)
+2026-12-14 23:12:21,122 | INFO     | recommender | __init__ | Recommender ready: champion model loaded, 359 historical profile cells
+2026-12-14 23:12:21,180 | INFO     | _client | _send_single_request | HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+2026-12-14 23:12:21,180 | INFO     | test_api | main | GET /health -> 200 (expected 200)
+2026-12-14 23:12:21,182 | INFO     | app | predict_volume | POST /predict/volume {'date_time': '2018-10-15T08:00:00', 'weather_main': 'Clear', 'temp_c': 9.0, 'rain_1h': 0.0, 'snow_1h': 0.0, 'clouds_all': 50, 'is_holiday': False}
+2026-12-14 23:12:21,202 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 200 OK"
+2026-12-14 23:12:21,202 | INFO     | test_api | main | POST /predict/volume -> 200 (expected 200)
+2026-12-14 23:12:21,204 | INFO     | app | predict_volume | POST /predict/volume {'date_time': '2018-10-15T08:00:00', 'weather_main': 'Snow', 'temp_c': -5.0, 'rain_1h': 0.0, 'snow_1h': 0.5, 'clouds_all': 90, 'is_holiday': False}
+2026-12-14 23:12:21,217 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 200 OK"
+2026-12-14 23:12:21,217 | INFO     | test_api | main | POST /predict/volume -> 200 (expected 200)
+2026-12-14 23:12:21,219 | INFO     | app | predict_volume | POST /predict/volume {'date_time': '2018-10-14T03:00:00', 'weather_main': 'Clouds', 'temp_c': 5.0, 'rain_1h': 0.0, 'snow_1h': 0.0, 'clouds_all': 50, 'is_holiday': False}
+2026-12-14 23:12:21,234 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 200 OK"
+2026-12-14 23:12:21,234 | INFO     | test_api | main | POST /predict/volume -> 200 (expected 200)
+2026-12-14 23:12:21,236 | INFO     | app | predict_risk | POST /predict/risk {'date_time': '2018-10-16T17:00:00', 'weather_main': 'Fog', 'temp_c': 6.0, 'rain_1h': 0.0, 'snow_1h': 0.0, 'clouds_all': 50, 'is_holiday': False}
+2026-12-14 23:12:21,299 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/risk "HTTP/1.1 200 OK"
+2026-12-14 23:12:21,299 | INFO     | test_api | main | POST /predict/risk -> 200 (expected 200)
+2026-12-14 23:12:21,301 | INFO     | app | predict_risk | POST /predict/risk {'date_time': '2018-10-16T03:00:00', 'weather_main': 'Clear', 'temp_c': 6.0, 'rain_1h': 0.0, 'snow_1h': 0.0, 'clouds_all': 50, 'is_holiday': False}
+2026-12-14 23:12:21,376 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/risk "HTTP/1.1 200 OK"
+2026-12-14 23:12:21,376 | INFO     | test_api | main | POST /predict/risk -> 200 (expected 200)
+2026-12-14 23:12:21,378 | INFO     | app | recommend | POST /recommend {'day_type': 'weekday', 'date': None, 'weather': 'Clear', 'temp_c': None, 'earliest': 9, 'latest': 15, 'duration': 1}
+2026-12-14 23:12:21,395 | INFO     | recommender | recommend | Recommendation for weekday/Clear window 09:00-15:59: best 10:00-10:59 (4480), worst 15:00-15:59 (5639)
+2026-12-14 23:12:21,396 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/recommend "HTTP/1.1 200 OK"
+2026-12-14 23:12:21,397 | INFO     | test_api | main | POST /recommend -> 200 (expected 200)
+2026-12-14 23:12:21,398 | INFO     | app | recommend | POST /recommend {'day_type': 'weekday', 'date': '2018-12-24', 'weather': 'Snow', 'temp_c': -8.0, 'earliest': 6, 'latest': 20, 'duration': 2}
+2026-12-14 23:12:21,424 | INFO     | recommender | recommend | Recommendation for weekday/Snow window 06:00-20:59: best 19:00-20:59 (2511), worst 16:00-17:59 (5300)
+2026-12-14 23:12:21,426 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/recommend "HTTP/1.1 200 OK"
+2026-12-14 23:12:21,426 | INFO     | test_api | main | POST /recommend -> 200 (expected 200)
+2026-12-14 23:12:21,428 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 422 Unprocessable Content"
+2026-12-14 23:12:21,428 | INFO     | test_api | main | POST /predict/volume -> 422 (expected 422)
+2026-12-14 23:12:21,430 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/predict/volume "HTTP/1.1 422 Unprocessable Content"
+2026-12-14 23:12:21,430 | INFO     | test_api | main | POST /predict/volume -> 422 (expected 422)
+2026-12-14 23:12:21,432 | INFO     | app | recommend | POST /recommend {'day_type': 'weekday', 'date': None, 'weather': 'Clear', 'temp_c': None, 'earliest': 18, 'latest': 7, 'duration': 1}
+2026-12-14 23:12:21,432 | ERROR    | app | recommend | Invalid recommendation request: Require 0 <= earliest <= latest <= 23
+2026-12-14 23:12:21,433 | INFO     | _client | _send_single_request | HTTP Request: POST http://testserver/recommend "HTTP/1.1 422 Unprocessable Content"
+2026-12-14 23:12:21,433 | INFO     | test_api | main | POST /recommend -> 422 (expected 422)
+2026-12-14 23:12:21,434 | INFO     | test_api | main | All 11 API test cases passed

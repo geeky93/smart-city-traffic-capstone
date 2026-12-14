@@ -1,0 +1,23 @@
+artifact_path: file:///home/claude/smart-city-traffic-capstone/part3_machine_learning/mlflow/artifacts/traffic_lstm_forecasting/models/m-b7952f6c57cd41f29f0372f694a88abb/artifacts
+flavors:
+  python_function:
+    config:
+      device: null
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pytorch
+    pickle_module_name: mlflow.pytorch.pickle_module
+    python_version: 3.13.18
+  pytorch:
+    code: null
+    model_data: data
+    pytorch_version: 2.15.0+cpu
+mlflow_version: 3.18.0
+model_id: m-b7952f6c57cd41f29f0372f694a88abb
+model_size_bytes: 105869
+model_uuid: m-b7952f6c57cd41f29f0372f694a88abb
+prompts: null
+run_id: c3b4045a69f84180991a2b142fe766d0
+utc_time_created: '2026-12-14 15:11:28.987054'
