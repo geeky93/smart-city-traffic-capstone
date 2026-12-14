@@ -31,6 +31,14 @@
       "predicted": 5472.616885147938
     }
   },
+  "lstm_permutation_importance_top": {
+    "vol_s (history)": 1125.62,
+    "hour_cos (history)": 708.08,
+    "hour_sin (history)": 507.73,
+    "hour_cos (target hour)": 191.05,
+    "is_weekend (history)": 145.17,
+    "day_of_week_sin (history)": 126.89
+  },
   "metrics": [
     {
       "model": "naive_persistence_t-1",
@@ -64,9 +72,9 @@
       "mae": 165.2943,
       "rmse": 248.0179,
       "r2": 0.9842,
-      "train_seconds": 32.9,
+      "train_seconds": 29.1,
       "model_size_mb": 0.102,
-      "latency_ms_per_512": 7.03
+      "latency_ms_per_512": 6.87
     },
     {
       "model": "lstm_int8_quantised",
@@ -75,7 +83,7 @@
       "r2": 0.9832,
       "train_seconds": NaN,
       "model_size_mb": 0.032,
-      "latency_ms_per_512": 13.63
+      "latency_ms_per_512": 8.86
     },
     {
       "model": "lightgbm_same_inputs",

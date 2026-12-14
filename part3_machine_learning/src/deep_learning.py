@@ -6,9 +6,9 @@ Model        PyTorch LSTM (1 layer, 64 units). Its last hidden state is joined w
              target-hour covariates and passed to an MLP head.
 Comparators  naive persistence (t-1), seasonal naive (same hour yesterday), the Task 1 champion
              (no lags), and a LightGBM trained on exactly the same inputs (lags flattened).
-Explain      LSTMs are hard to explain directly, so SHAP TreeExplainer is applied to the comparable
-             LightGBM, which is trained on the same windows and features (allowed by the brief).
-             SHAP is also applied to the Task 1 champion to show the drivers of demand.
+Explain      (1) the LSTM itself is explained with permutation importance (shuffle one input, measure the
+             MAE increase). (2) SHAP TreeExplainer is applied to a comparable LightGBM trained on the same
+             windows and features (allowed by the brief), and to the Task 1 champion to show demand drivers.
 Advanced     dynamic int8 quantisation of the LSTM: size, latency and accuracy are compared with fp32.
              All runs are tracked in MLflow.
 
@@ -217,6 +217,48 @@ def shap_explanations(lgbm_lag: LGBMRegressor, X_lag_test: pd.DataFrame, champio
     return out
 
 
+def lstm_permutation_importance(model: nn.Module, X_seq: np.ndarray, X_cov: np.ndarray, y: np.ndarray,
+                                base_mae: float, repeats: int = 3) -> pd.DataFrame:
+    """Model-agnostic explanation of the LSTM itself (complements SHAP on the tree comparator).
+
+    Each input is shuffled across test windows (for history inputs, the whole 24-hour sequence of that
+    feature), which breaks its link with the target. The rise in MAE shows how much the LSTM relies on it.
+    A separate random generator is used so the rest of the pipeline stays reproducible.
+    """
+    rng = np.random.default_rng(C.RANDOM_STATE)
+    rows = []
+    inputs = [("history", j, name) for j, name in enumerate(SEQ_FEATURES)] + \
+             [("target hour", j, name) for j, name in enumerate(TARGET_COVARIATES)]
+    for block, j, name in inputs:
+        increases = []
+        for _ in range(repeats):
+            xs, xc = X_seq.copy(), X_cov.copy()
+            perm = rng.permutation(len(y))
+            if block == "history":
+                xs[:, :, j] = xs[perm, :, j]
+            else:
+                xc[:, j] = xc[perm, j]
+            increases.append(mean_absolute_error(y, predict(model, xs, xc)) - base_mae)
+        rows.append({"input": f"{name} ({block})", "block": block, "mae_increase": float(np.mean(increases)),
+                     "mae_increase_pct": float(100 * np.mean(increases) / base_mae)})
+    imp = pd.DataFrame(rows).sort_values("mae_increase", ascending=False).round(2)
+    imp.to_csv(C.RESULTS_DIR / "lstm_permutation_importance.csv", index=False)
+
+    top = imp.head(12).iloc[::-1]
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    ax.barh(top["input"], top["mae_increase"], color=np.where(top["block"] == "history", "#2F5D8A", "#E07B39"))
+    ax.set(xlabel="Increase in test MAE when the input is shuffled (vehicles/hour)",
+           title=f"LSTM permutation importance (baseline MAE {base_mae:.0f})")
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color="#2F5D8A"), plt.Rectangle((0, 0), 1, 1, color="#E07B39")],
+              labels=["previous 24 hours", "target-hour covariate"], frameon=False, loc="lower right", fontsize=8)
+    fig.tight_layout()
+    fig.savefig(C.FIG_DIR / "lstm_permutation_importance.png", dpi=150)
+    plt.close(fig)
+    for r in imp.head(5).itertuples():
+        logger.info("LSTM permutation importance: %-32s +%.0f MAE (+%.0f%%)", r.input, r.mae_increase, r.mae_increase_pct)
+    return imp
+
+
 def main() -> int:
     C.setup_logging(C.RESULTS_DIR / "logs" / "deep_learning.log")
     torch.set_num_threads(max(1, torch.get_num_threads()))
@@ -265,6 +307,9 @@ def main() -> int:
             results.append({"model": "lstm_fp32", **m, "train_seconds": round(train_s, 1), "model_size_mb": size,
                             "latency_ms_per_512": lat})
             logger.info("LSTM fp32 test MAE %.1f RMSE %.1f R2 %.4f (%.0fs training)", m["mae"], m["rmse"], m["r2"], train_s)
+            perm_imp = lstm_permutation_importance(model, w["X_seq"][te], w["X_cov"][te], y_te, m["mae"])
+            mlflow.log_artifact(str(C.FIG_DIR / "lstm_permutation_importance.png"))
+            mlflow.log_artifact(str(C.RESULTS_DIR / "lstm_permutation_importance.csv"))
 
         # --- Advanced technique: dynamic int8 quantisation
         with mlflow.start_run(run_name="lstm_int8_dynamic_quantised"):
@@ -322,6 +367,7 @@ def main() -> int:
         shap_info = shap_explanations(lgbm, X_flat[te], champion, df[df.date_time >= C.TEST_START])
         (C.RESULTS_DIR / "deep_learning_summary.json").write_text(json.dumps(
             {"windows": {s: int((w["split"] == s).sum()) for s in ("train", "valid", "test")}, "shap": shap_info,
+             "lstm_permutation_importance_top": perm_imp.head(6).set_index("input")["mae_increase"].to_dict(),
              "metrics": res.to_dict(orient="records")}, indent=2, default=str), encoding="utf-8")
     except (OSError, ValueError, KeyError, RuntimeError):
         logger.error("Deep learning stage failed", exc_info=True)
