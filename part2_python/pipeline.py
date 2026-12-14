@@ -234,6 +234,45 @@ def propagate_holidays(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
+    """Treat genuinely missing (null) values, column by column.
+
+    traffic_volume        the target is never invented: rows without it are dropped
+    temp, rain, snow,     numeric weather readings: median of the same year-month
+    clouds_all
+    weather_main /        categorical weather: most frequent label in the same year-month,
+    weather_description   falling back to the overall mode
+    (holiday nulls are handled in standardise_categoricals as 'None')
+    """
+    null_counts = df.isna().sum()
+    logger.debug("Null counts before treatment: %s", null_counts[null_counts > 0].to_dict() or "none")
+    if null_counts.sum() == 0:
+        logger.info("Missing values: none found in any column (holiday placeholders already standardised)")
+        return df
+
+    if null_counts["traffic_volume"]:
+        logger.warning("Missing values: dropped %d row(s) without traffic_volume (reason: target is never imputed)",
+                       int(null_counts["traffic_volume"]))
+        df = df.dropna(subset=["traffic_volume"]).reset_index(drop=True)
+
+    for col in ("temp", "rain_1h", "snow_1h", "clouds_all"):
+        mask = df[col].isna()
+        if mask.any():
+            df = impute_by_month(df, col, mask, "value missing in the source file")
+
+    period = df["date_time"].dt.to_period("M")
+    for col in ("weather_main", "weather_description"):
+        mask = df[col].isna()
+        if not mask.any():
+            continue
+        overall = df[col].mode().iloc[0]
+        monthly_mode = df[~mask].groupby(period[~mask])[col].agg(lambda s: s.mode().iloc[0])
+        df.loc[mask, col] = period[mask].map(monthly_mode).fillna(overall)
+        logger.warning("Missing values: filled %d %s value(s) with the most frequent label of the same month",
+                       int(mask.sum()), col)
+    return df
+
+
 def remove_exact_duplicates(df: pd.DataFrame) -> pd.DataFrame:
     dup = df.duplicated()
     n = int(dup.sum())
@@ -343,17 +382,20 @@ def flag_volume_anomalies(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def report_coverage(df: pd.DataFrame) -> None:
+    """Log how many hours are missing from the hourly series (gaps are reported, not imputed)."""
     full_range = pd.date_range(df["date_time"].min(), df["date_time"].max(), freq="h")
-    missing = len(full_range) - df["date_time"].nunique()
     gaps = full_range.difference(df["date_time"])
-    longest = 0
-    if len(gaps):
-        runs = (pd.Series(gaps).diff() != pd.Timedelta(hours=1)).cumsum()
-        longest = int(pd.Series(gaps).groupby(runs).size().max())
+    if len(gaps) == 0:
+        logger.info("Coverage: complete hourly series, %d hours with no gaps", len(full_range))
+        return
+    gap_series = pd.Series(gaps)
+    runs = (gap_series.diff() != pd.Timedelta(hours=1)).cumsum()
+    longest = gap_series.groupby(runs).agg(["size", "min", "max"]).sort_values("size").iloc[-1]
     logger.warning(
         "Coverage: %d of %d hours (%.1f%%) are missing from the series; longest gap %d hours "
-        "(~%.0f days, Aug 2014-Jun 2015). Gaps are not imputed",
-        missing, len(full_range), 100 * missing / len(full_range), longest, longest / 24,
+        "(~%.0f days, %s to %s). Gaps are not imputed",
+        len(gaps), len(full_range), 100 * len(gaps) / len(full_range), longest["size"], longest["size"] / 24,
+        longest["min"].strftime("%Y-%m-%d"), longest["max"].strftime("%Y-%m-%d"),
     )
 
 
@@ -362,6 +404,7 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df = strip_whitespace(df)
     df = standardise_categoricals(df)
     df = parse_datetimes(df)
+    df = handle_missing_values(df)
     df = remove_exact_duplicates(df)
     df = propagate_holidays(df)
     df = collapse_repeated_hours(df)

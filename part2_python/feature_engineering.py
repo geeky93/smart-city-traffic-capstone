@@ -98,13 +98,15 @@ def add_scaled_features(df: pd.DataFrame) -> pd.DataFrame:
     logger.debug("temp_c z-score parameters: mean=%.4f std=%.4f", mu, sigma)
 
     cmin, cmax = df["clouds_all"].min(), df["clouds_all"].max()
-    df["clouds_minmax"] = ((df["clouds_all"] - cmin) / (cmax - cmin)).round(6)
+    span = cmax - cmin
+    df["clouds_minmax"] = ((df["clouds_all"] - cmin) / span).round(6) if span > 0 else 0.0
     logger.debug("clouds_all min-max parameters: min=%s max=%s", cmin, cmax)
 
     for col in ("rain_1h", "snow_1h"):
         logged = np.log1p(df[col])
         lo, hi = logged.min(), logged.max()
-        df[f"{col}_log_minmax"] = ((logged - lo) / (hi - lo) if hi > lo else 0.0).round(6)
+        # a column with no variation (e.g. no snow in a short extract) scales to 0 rather than dividing by 0
+        df[f"{col}_log_minmax"] = ((logged - lo) / (hi - lo)).round(6) if hi > lo else 0.0
         logger.debug("%s log1p min-max parameters: min=%.4f max=%.4f", col, lo, hi)
     logger.info("Scaled features added: temp_c_z (z-score), clouds_minmax, rain_1h_log_minmax, snow_1h_log_minmax")
     return df
