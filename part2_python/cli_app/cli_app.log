@@ -34,3 +34,11 @@
 2026-12-05 17:05:13,661 | INFO     | traffic_cli | main | Command invoked: peaks with arguments {'day_type': 'weekday', 'top': 50}
 2026-12-05 17:05:13,792 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
 2026-12-05 17:05:13,792 | ERROR    | traffic_cli | main | Invalid input for 'peaks': --top must be between 1 and 24
+2026-12-14 23:05:53,166 | INFO     | traffic_cli | main | Command invoked: interactive with arguments {}
+2026-12-14 23:05:53,341 | INFO     | traffic_cli | load_data | Loaded processed data: 40575 rows x 52 columns
+2026-12-14 23:05:53,341 | ERROR    | traffic_cli | run_interactive | Invalid menu choice: '9'
+2026-12-14 23:05:53,341 | INFO     | traffic_cli | run_interactive | Interactive command: lookup with arguments {'datetime': '2017-05-10 08:00'}
+2026-12-14 23:05:53,347 | INFO     | traffic_cli | run_interactive | Interactive command: best-time with arguments {'day_type': 'weekday', 'weather': 'weekend', 'start': 8, 'end': 20, 'duration': 2}
+2026-12-14 23:05:53,368 | ERROR    | traffic_cli | run_interactive | Invalid input for 'best-time': Unknown weather 'weekend'. Choose from: Clear, Clouds, Drizzle, Fog, Haze, Mist, Rain, Smoke, Snow, Thunderstorm
+2026-12-14 23:05:53,368 | ERROR    | traffic_cli | run_interactive | Invalid input for 'peaks': 'abc' is not a whole number
+2026-12-14 23:05:53,368 | INFO     | traffic_cli | run_interactive | Interactive command: summary with arguments {'year': 2017}

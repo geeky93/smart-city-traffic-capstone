@@ -11,6 +11,7 @@ Commands
     best-time  [--day-type ...] [--weather W] [--from H] [--to H] [--duration N]
                                                        recommended low-traffic travel window(s)
     summary    [--year YYYY]                          headline statistics
+    interactive                                       guided menu (prompts for every input)
 
 Examples
     python cli_app/traffic_cli.py lookup --datetime "2017-05-10 08:00"
@@ -235,8 +236,94 @@ COMMANDS = {"lookup": cmd_lookup, "day": cmd_day, "peaks": cmd_peaks, "compare":
             "best-time": cmd_best_time, "summary": cmd_summary}
 
 
+EXAMPLES = """examples:
+  traffic_cli lookup --datetime "2017-05-10 08:00"
+  traffic_cli day --date 2017-07-04
+  traffic_cli peaks --day-type weekday --top 5
+  traffic_cli compare --hour 8
+  traffic_cli best-time --day-type weekday --from 7 --to 19 --weather Snow --duration 2
+  traffic_cli summary --year 2017
+  traffic_cli interactive          (guided menu: no flags to remember)
+"""
+
+
+def _ask(prompt: str, default: str | None = None) -> str:
+    """Prompt in interactive mode; Enter accepts the default shown in brackets."""
+    shown = f" [{default}]" if default is not None else ""
+    answer = input(f"{prompt}{shown}: ").strip()
+    return answer or (default or "")
+
+
+def _ask_int(prompt: str, default: int | None = None) -> int | None:
+    text = _ask(prompt, None if default is None else str(default))
+    if text == "":
+        return None
+    try:
+        return int(text)
+    except ValueError as exc:
+        raise UserInputError(f"'{text}' is not a whole number") from exc
+
+
+def _ask_day_type(default: str = "weekday") -> str:
+    value = _ask("Day type (weekday/weekend/holiday/all)", default).lower()
+    if value not in DAY_TYPES:
+        raise UserInputError(f"Day type must be one of {', '.join(DAY_TYPES)}")
+    return value
+
+
+MENU = [
+    ("1", "Look up one hour", "lookup"), ("2", "Hour-by-hour view of a date", "day"),
+    ("3", "Busiest hours", "peaks"), ("4", "Weekday vs weekend vs holiday", "compare"),
+    ("5", "Best time to travel", "best-time"), ("6", "Summary statistics", "summary"),
+]
+
+
+def run_interactive(df: pd.DataFrame) -> int:
+    """Guided menu for users who prefer not to type command-line flags."""
+    print("I-94 Traffic Analytics: interactive mode (Enter accepts the [default], q quits)")
+    while True:
+        print("\n" + "\n".join(f"  {key}. {label}" for key, label, _ in MENU) + "\n  q. Quit")
+        try:
+            choice = input("Choose an option: ").strip().lower()
+        except EOFError:
+            print()
+            return 0
+        if choice in ("q", "quit", "exit"):
+            print("Goodbye.")
+            return 0
+        command = next((cmd for key, _, cmd in MENU if key == choice), None)
+        if command is None:
+            logger.error("Invalid menu choice: %r", choice)
+            continue
+        try:
+            if command == "lookup":
+                ns = argparse.Namespace(datetime=_ask("Date and hour (YYYY-MM-DD HH:MM)", "2017-05-10 08:00"))
+            elif command == "day":
+                ns = argparse.Namespace(date=_ask("Date (YYYY-MM-DD)", "2017-07-04"))
+            elif command == "peaks":
+                ns = argparse.Namespace(day_type=_ask_day_type(), top=_ask_int("How many hours to show", 5))
+            elif command == "compare":
+                ns = argparse.Namespace(hour=_ask_int("Hour 0-23 (Enter = all hours)"))
+            elif command == "best-time":
+                day_type = _ask_day_type()
+                weather = _ask("Weather (Clear/Clouds/Rain/Snow/..., Enter = any)", "")
+                ns = argparse.Namespace(day_type=day_type, weather=weather or None,
+                                        start=_ask_int("Earliest hour", 6), end=_ask_int("Latest hour", 20),
+                                        duration=_ask_int("Journey length in hours", 1))
+            else:
+                ns = argparse.Namespace(year=_ask_int("Year (Enter = all years)"))
+            logger.info("Interactive command: %s with arguments %s", command, vars(ns))
+            print("\n" + COMMANDS[command](df, ns))
+        except UserInputError as exc:
+            logger.error("Invalid input for '%s': %s", command, exc)
+        except EOFError:
+            print()
+            return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="traffic_cli", description="Query the processed I-94 traffic dataset.")
+    p = argparse.ArgumentParser(prog="traffic_cli", description="Query the processed I-94 traffic dataset.",
+                                epilog=EXAMPLES, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="command", required=True)
     s = sp.add_parser("lookup", help="traffic and weather at a specific date/time")
     s.add_argument("--datetime", required=True, help='e.g. "2017-05-10 08:00"')
@@ -255,6 +342,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--duration", type=int, default=1, help="journey length in whole hours")
     s = sp.add_parser("summary", help="headline statistics")
     s.add_argument("--year", type=int, default=None)
+    sp.add_parser("interactive", help="guided menu that asks for each input")
     return p
 
 
@@ -272,6 +360,8 @@ def main(argv: list[str] | None = None) -> int:
     logger.info("Command invoked: %s with arguments %s", args.command, params)
     try:
         df = load_data()
+        if args.command == "interactive":
+            return run_interactive(df)
         print(COMMANDS[args.command](df, args))
     except UserInputError as exc:
         logger.error("Invalid input for '%s': %s", args.command, exc)
