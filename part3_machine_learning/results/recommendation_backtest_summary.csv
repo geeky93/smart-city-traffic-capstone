@@ -1,0 +1,6 @@
+window,day_type,days,advised_beats_avoid_pct,actual_reduction_vs_avoid_pct,actual_reduction_vs_window_mean_pct,advised_in_3_quietest_pct,excess_over_quietest_hour
+06-21,holiday,6.0,83.3,49.4,32.4,66.7,719.5
+06-21,weekday,188.0,100.0,57.2,43.8,100.0,54.0
+08-20,weekend,78.0,100.0,45.9,36.7,97.4,75.2
+09-15,holiday,6.0,100.0,39.7,28.5,100.0,17.2
+09-15,weekday,188.0,98.9,21.8,10.0,98.9,29.1

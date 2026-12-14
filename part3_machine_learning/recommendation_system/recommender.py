@@ -70,10 +70,13 @@ class Recommendation:
 
 
 class TravelTimeRecommender:
-    def __init__(self, model_path: Path | None = None):
+    def __init__(self, model_path: Path | None = None, history_end: pd.Timestamp | None = None):
+        """history_end limits the historical profiles to data before that time (used for honest backtests)."""
         self.model = joblib.load(model_path or C.MODELS_DIR / "regressor_champion.joblib")
         df = C.load_features()
         self.thresholds = C.congestion_thresholds(df)
+        if history_end is not None:
+            df = df[df["date_time"] < history_end]
         df = df.assign(wgroup=df["weather_main"].map(weather_group), dtype=df["day_type"].str.lower())
         self.history = df.groupby(["dtype", "wgroup", "hour"]).agg(
             hist_median=("traffic_volume", "median"), hist_congested=("is_congested", "mean"), n=("traffic_volume", "size"))
@@ -148,6 +151,55 @@ def day_type_override_holiday(day: pd.Timestamp) -> bool:
     return day.normalize() in hol
 
 
+def backtest_recommendations() -> pd.DataFrame:
+    """Check the recommendations against what actually happened on every day of the 2018 hold-out.
+
+    The recommender is rebuilt with history up to Dec 2017 only (the champion model is also trained only
+    to Dec 2017), so nothing from 2018 leaks into the advice. For each complete 2018 day and travel window,
+    the day's own date, most common weather and mean temperature are passed in (as a forecast would be),
+    and the advised hour is compared with the ACTUAL hourly volumes of that day.
+    """
+    rec = TravelTimeRecommender(history_end=C.TEST_START)
+    actual = C.load_features()
+    actual = actual[actual["date_time"] >= C.TEST_START]
+    windows = [("weekday", 6, 21), ("weekday", 9, 15), ("weekend", 8, 20)]
+    rows = []
+    for day, g in actual.groupby(actual["date_time"].dt.normalize()):
+        day_type = "weekend" if day.dayofweek >= 5 else "weekday"
+        for wtype, start, end in windows:
+            if wtype != day_type:
+                continue
+            hours = g[g["hour"].between(start, end)].set_index("hour")["traffic_volume"]
+            if len(hours) != end - start + 1:          # skip days with missing hours in the window
+                continue
+            in_window = g[g["hour"].between(start, end)]
+            r = rec.recommend(date=str(day.date()), weather=in_window["weather_main"].mode().iloc[0],
+                              temp_c=float(in_window["temp_c"].mean()), earliest=start, latest=end)
+            best_h, worst_h = int(r.best_window[:2]), int(r.worst_window[:2])
+            rank = int((hours < hours[best_h]).sum()) + 1   # 1 = the quietest hour of the window that day
+            rows.append({"date": day.date(), "window": f"{start:02d}-{end:02d}", "day_type": r.day_type,
+                         "advised_hour": best_h, "avoid_hour": worst_h, "actual_advised": int(hours[best_h]),
+                         "actual_avoid": int(hours[worst_h]), "actual_window_mean": float(hours.mean()),
+                         "actual_quietest": int(hours.min()), "advised_rank": rank, "hours_in_window": len(hours)})
+    bt = pd.DataFrame(rows)
+    bt.to_csv(C.RESULTS_DIR / "recommendation_backtest.csv", index=False)
+    summary = bt.groupby(["window", "day_type"]).apply(lambda d: pd.Series({
+        "days": len(d),
+        "advised_beats_avoid_pct": 100 * (d.actual_advised < d.actual_avoid).mean(),
+        "actual_reduction_vs_avoid_pct": 100 * (1 - d.actual_advised.sum() / d.actual_avoid.sum()),
+        "actual_reduction_vs_window_mean_pct": 100 * (1 - d.actual_advised.sum() / d.actual_window_mean.sum()),
+        "advised_in_3_quietest_pct": 100 * (d.advised_rank <= 3).mean(),
+        "excess_over_quietest_hour": (d.actual_advised - d.actual_quietest).mean(),
+    }), include_groups=False).round(1).reset_index()
+    summary.to_csv(C.RESULTS_DIR / "recommendation_backtest_summary.csv", index=False)
+    for r in summary.itertuples():
+        logger.info("Backtest %s %s (%d days): advised hour quieter than avoid hour on %.0f%% of days; actual traffic "
+                    "%.0f%% lower than the avoid hour and %.0f%% below the window average", r.day_type, r.window,
+                    r.days, r.advised_beats_avoid_pct, r.actual_reduction_vs_avoid_pct,
+                    r.actual_reduction_vs_window_mean_pct)
+    return summary
+
+
 def build_recommendation_table(rec: TravelTimeRecommender) -> pd.DataFrame:
     """Pre-computed lookup of the best 1-hour window per day type and weather, for two travel windows:
     the full day (06:00-21:59) and business hours (09:00-15:59, for trips that cannot move to the edges)."""
@@ -191,6 +243,8 @@ def main(argv: list[str] | None = None) -> int:
                 json.dumps([asdict(e) | {"hourly": None} for e in examples], indent=2), encoding="utf-8")
             for e in examples:
                 print(e.message)
+            print("\nBacktest on 2018 (actual traffic):")
+            print(backtest_recommendations().to_string(index=False))
             return 0
         if args.weather not in {"Clear", "Clouds", "Rain", "Drizzle", "Snow", "Mist", "Fog", "Haze", "Thunderstorm",
                                 "Smoke", "Squall"}:
