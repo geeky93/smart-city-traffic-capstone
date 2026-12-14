@@ -73,6 +73,20 @@ def setup_logging(log_file: Path, level: int = logging.INFO, console_level: int 
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
+def use_experiment(name: str) -> None:
+    """Point MLflow at the project store and select an experiment whose artifacts stay in mlflow/artifacts/.
+
+    Without an explicit artifact location MLflow would write to ./mlruns in whatever folder the
+    script is started from.
+    """
+    import mlflow
+
+    mlflow.set_tracking_uri(MLFLOW_URI)
+    if mlflow.get_experiment_by_name(name) is None:
+        mlflow.create_experiment(name, artifact_location=(MLFLOW_DIR / "artifacts" / name).resolve().as_uri())
+    mlflow.set_experiment(name)
+
+
 def add_proxy_label(df: pd.DataFrame) -> pd.DataFrame:
     """Proxy accident-risk label exactly as specified in the brief.
 

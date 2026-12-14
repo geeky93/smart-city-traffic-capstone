@@ -1,5 +1,4 @@
 logged_at,date_time,weather_main,temp_c,predicted_volume,model_version
-2026-12-05T17:21:23,2018-10-15T08:00:00,Clear,9.0,5808,traffic_volume_regressor@champion
-2026-12-05T17:21:23,2018-10-15T08:00:00,Snow,-5.0,5227,traffic_volume_regressor@champion
-2026-12-05T17:21:23,2018-10-14T03:00:00,Clouds,5.0,409,traffic_volume_regressor@champion
-2026-12-05T17:22:03,2018-10-15T17:00:00,Rain,8.0,5893,traffic_volume_regressor@champion
+2026-12-14T10:19:41,2018-10-15T08:00:00,Clear,9.0,5808,traffic_volume_regressor@champion
+2026-12-14T10:19:41,2018-10-15T08:00:00,Snow,-5.0,5227,traffic_volume_regressor@champion
+2026-12-14T10:19:41,2018-10-14T03:00:00,Clouds,5.0,409,traffic_volume_regressor@champion

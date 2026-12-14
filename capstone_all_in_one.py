@@ -1962,6 +1962,20 @@ def setup_logging(log_file: Path, level: int = logging.INFO, console_level: int 
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
+def use_experiment(name: str) -> None:
+    """Point MLflow at the project store and select an experiment whose artifacts stay in mlflow/artifacts/.
+
+    Without an explicit artifact location MLflow would write to ./mlruns in whatever folder the
+    script is started from.
+    """
+    import mlflow
+
+    mlflow.set_tracking_uri(MLFLOW_URI)
+    if mlflow.get_experiment_by_name(name) is None:
+        mlflow.create_experiment(name, artifact_location=(MLFLOW_DIR / "artifacts" / name).resolve().as_uri())
+    mlflow.set_experiment(name)
+
+
 def add_proxy_label(df: pd.DataFrame) -> pd.DataFrame:
     """Proxy accident-risk label exactly as specified in the brief.
 
@@ -2560,8 +2574,7 @@ def main() -> int:
         df = C.load_features()
         prof, km_info = kmeans_clusters(df)
         rules = association_rules_mining(df)
-        mlflow.set_tracking_uri(C.MLFLOW_URI)
-        mlflow.set_experiment("traffic_unsupervised")
+        C.use_experiment("traffic_unsupervised")
         with mlflow.start_run(run_name="kmeans_and_apriori"):
             mlflow.log_params({"cluster_features": ",".join(CLUSTER_FEATURES), "k": km_info["k"],
                                "apriori_min_support": 0.005, "rule_min_confidence": 0.5})
@@ -3570,8 +3583,7 @@ def main() -> int:
         (HERE / "monitoring_status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
         render_dashboard(report, HERE / "monitoring_dashboard.html", psi_th)
 
-        mlflow.set_tracking_uri(C.MLFLOW_URI)
-        mlflow.set_experiment("traffic_model_monitoring")
+        C.use_experiment("traffic_model_monitoring")
         with mlflow.start_run(run_name=f"monitoring_{datetime.now():%Y%m%d_%H%M}"):
             mlflow.log_params({"model": champ, "mae_ratio_threshold": MAE_RATIO_ALERT,
                                **{f"threshold_{k}": v for k, v in psi_th.items()}})

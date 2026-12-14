@@ -64,9 +64,9 @@
       "mae": 165.2943,
       "rmse": 248.0179,
       "r2": 0.9842,
-      "train_seconds": 19.9,
+      "train_seconds": 32.9,
       "model_size_mb": 0.102,
-      "latency_ms_per_512": 5.07
+      "latency_ms_per_512": 7.03
     },
     {
       "model": "lstm_int8_quantised",
@@ -75,7 +75,7 @@
       "r2": 0.9832,
       "train_seconds": NaN,
       "model_size_mb": 0.032,
-      "latency_ms_per_512": 6.67
+      "latency_ms_per_512": 13.63
     },
     {
       "model": "lightgbm_same_inputs",

@@ -50,9 +50,9 @@
         "rmse": 696.3886,
         "r2": 0.8756,
         "mape_daytime_pct": 17.5537,
-        "train_seconds": 0.02,
+        "train_seconds": 0.05,
         "model_size_mb": 0.0,
-        "run_id": "d47d79fea02f45259dafce61b9a29478"
+        "run_id": "975a06bcedc640a999ede63d36b4a269"
       },
       {
         "model": "v2_random_forest",
@@ -60,9 +60,9 @@
         "rmse": 371.1565,
         "r2": 0.9647,
         "mape_daytime_pct": 7.972,
-        "train_seconds": 3.57,
+        "train_seconds": 4.39,
         "model_size_mb": 9.33,
-        "run_id": "33b5da63615143ecb3d7af992de2c0bd"
+        "run_id": "c08de695ff0f449284d43c0ce22bd702"
       },
       {
         "model": "v3_lightgbm",
@@ -70,9 +70,9 @@
         "rmse": 361.8977,
         "r2": 0.9664,
         "mape_daytime_pct": 7.8153,
-        "train_seconds": 0.52,
+        "train_seconds": 0.69,
         "model_size_mb": 0.38,
-        "run_id": "22b75fe6534848aab1cf33eea3f3e7bd"
+        "run_id": "0a3b6a7d555c42ab8f27b764b114b72c"
       }
     ]
   },
@@ -88,9 +88,9 @@
         "f1": 0.8732,
         "roc_auc": 0.9963,
         "pr_auc": 0.9438,
-        "train_seconds": 0.07,
+        "train_seconds": 0.12,
         "model_size_mb": 0.0,
-        "run_id": "6a51a68b905d46f2bf6d1552d70d5f6a"
+        "run_id": "ac44152712264c6793cf19a74789e802"
       },
       {
         "model": "v2_random_forest",
@@ -100,9 +100,9 @@
         "f1": 0.9283,
         "roc_auc": 0.9977,
         "pr_auc": 0.971,
-        "train_seconds": 1.21,
+        "train_seconds": 1.53,
         "model_size_mb": 2.3,
-        "run_id": "30b468e1de644cc481d4d25ff501b9c6"
+        "run_id": "fb8e8ae376264a54b758428d64cce642"
       },
       {
         "model": "v3_lightgbm",
@@ -112,9 +112,9 @@
         "f1": 0.9246,
         "roc_auc": 0.9972,
         "pr_auc": 0.9571,
-        "train_seconds": 1.11,
+        "train_seconds": 1.35,
         "model_size_mb": 1.38,
-        "run_id": "f1dd32918ae6477f973c7a36cd433ed5"
+        "run_id": "b7cb58f1f0a348e68282c6b87aa2441c"
       }
     ]
   }

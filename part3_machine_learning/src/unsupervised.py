@@ -192,8 +192,7 @@ def main() -> int:
         df = C.load_features()
         prof, km_info = kmeans_clusters(df)
         rules = association_rules_mining(df)
-        mlflow.set_tracking_uri(C.MLFLOW_URI)
-        mlflow.set_experiment("traffic_unsupervised")
+        C.use_experiment("traffic_unsupervised")
         with mlflow.start_run(run_name="kmeans_and_apriori"):
             mlflow.log_params({"cluster_features": ",".join(CLUSTER_FEATURES), "k": km_info["k"],
                                "apriori_min_support": 0.005, "rule_min_confidence": 0.5})

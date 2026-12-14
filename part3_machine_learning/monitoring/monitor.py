@@ -213,8 +213,7 @@ def main() -> int:
         (HERE / "monitoring_status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
         render_dashboard(report, HERE / "monitoring_dashboard.html", psi_th)
 
-        mlflow.set_tracking_uri(C.MLFLOW_URI)
-        mlflow.set_experiment("traffic_model_monitoring")
+        C.use_experiment("traffic_model_monitoring")
         with mlflow.start_run(run_name=f"monitoring_{datetime.now():%Y%m%d_%H%M}"):
             mlflow.log_params({"model": champ, "mae_ratio_threshold": MAE_RATIO_ALERT,
                                **{f"threshold_{k}": v for k, v in psi_th.items()}})
