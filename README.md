@@ -43,6 +43,7 @@ smart-city-traffic-capstone/
 │   ├── responsible_ai_report.pdf
 │   └── README.md
 ├── tools/                        # report builder (Markdown -> PDF) and stylesheet
+├── capstone_all_in_one.py        # every Python module in one runnable file (Parts 1-3)
 ├── final_capstone_report.pdf
 └── requirements.txt
 ```
@@ -52,6 +53,17 @@ smart-city-traffic-capstone/
 SQLite · Python 3.13 (pandas, NumPy, SciPy, Matplotlib) · Power BI Desktop (Power Query, DAX) · scikit-learn · LightGBM · PyTorch · SHAP · mlxtend · MLflow · FastAPI/uvicorn · Git/GitHub.
 
 ## How to run
+
+**Option A: one file.** [`capstone_all_in_one.py`](capstone_all_in_one.py) contains every Python module of the project and runs Parts 1–3 in order (about 3 minutes on a laptop CPU). It needs only the dataset in `data/raw/` and creates every folder and output itself:
+
+```bash
+pip install -r requirements.txt
+python capstone_all_in_one.py              # or: --parts 1 2   /   --keep-mlflow
+```
+
+It was checked from an empty folder: every SQL result, statistic, cleaned/feature table, cluster, rule, recommendation and model metric matches the multi-file run exactly. Only timestamps and training times differ. It is generated from the modules by `tools/build_all_in_one.py`, so the two versions cannot drift apart.
+
+**Option B: individual scripts.**
 
 ```bash
 git clone https://github.com/geeky93/smart-city-traffic-capstone.git
