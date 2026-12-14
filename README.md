@@ -1,6 +1,6 @@
 # Smart City Traffic Intelligence: From Data Analytics to AI-Powered Mobility
 
-NUS SoC **AI, ML and Data Science** programme, capstone project (Ray).
+NUS SoC **AI, ML and Data Science** programme, capstone project (Han Song).
 
 An end-to-end traffic intelligence solution built on the **Metro Interstate Traffic Volume** dataset: 48,204 hourly records of westbound I-94 traffic near Minneapolis–St Paul (Oct 2012 to Sep 2018), with weather and US holiday information. The three parts build on each other: **Part 1** analyses the data with SQL, statistics, probability and Power BI. **Part 2** turns those findings into a logged, reproducible Python pipeline and CLI. **Part 3** reuses the Part 2 feature table for ML/DL models, explainability, MLflow, a recommender, an API, monitoring and a responsible-AI review.
 

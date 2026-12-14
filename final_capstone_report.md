@@ -1,6 +1,6 @@
 # Smart City Traffic Intelligence: From Data Analytics to AI-Powered Mobility
 
-<p class="subtitle">Final capstone report · NUS SoC AI, ML and Data Science · Ray<br>Dataset: Metro Interstate Traffic Volume, 48,204 hourly records, westbound I-94 (MnDOT ATR station 301), Oct 2012 to Sep 2018<br>Repository layout: <code>part1_data_analytics/</code> · <code>part2_python/</code> · <code>part3_machine_learning/</code> (each folder has its own README)</p>
+<p class="subtitle">Final capstone report · NUS SoC AI, ML and Data Science · Han Song<br>Dataset: Metro Interstate Traffic Volume, 48,204 hourly records, westbound I-94 (MnDOT ATR station 301), Oct 2012 to Sep 2018<br>Repository layout: <code>part1_data_analytics/</code> · <code>part2_python/</code> · <code>part3_machine_learning/</code> (each folder has its own README)</p>
 
 > **Accident data statement:** no real accident dataset was sourced. The classification task uses the documented **proxy label** defined in the brief (High/Severe congestion together with severe or low-visibility weather). It demonstrates the workflow only and does not predict accidents.
 

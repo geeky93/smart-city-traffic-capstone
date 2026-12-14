@@ -1,6 +1,6 @@
 # Part 2: Reproducible Traffic Analytics Pipeline
 
-<p class="subtitle">Smart City Traffic Intelligence capstone · Methodology and findings · Ray · NUS SoC AI, ML and Data Science</p>
+<p class="subtitle">Smart City Traffic Intelligence capstone · Methodology and findings · Han Song · NUS SoC AI, ML and Data Science</p>
 
 ## Methodology
 

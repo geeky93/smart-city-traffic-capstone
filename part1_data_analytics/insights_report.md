@@ -1,6 +1,6 @@
 # Part 1: Data Analytics Insights Report
 
-<p class="subtitle">Smart City Traffic Intelligence capstone · For the Smart City Mobility team · Ray · NUS SoC AI, ML and Data Science<br>Data: 48,204 hourly records, westbound I-94 (MnDOT station 301), 2 Oct 2012 to 30 Sep 2018 · Tools: SQLite, Python (pandas/SciPy), Power BI</p>
+<p class="subtitle">Smart City Traffic Intelligence capstone · For the Smart City Mobility team · Han Song · NUS SoC AI, ML and Data Science<br>Data: 48,204 hourly records, westbound I-94 (MnDOT station 301), 2 Oct 2012 to 30 Sep 2018 · Tools: SQLite, Python (pandas/SciPy), Power BI</p>
 
 ## Headline findings
 

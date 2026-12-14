@@ -1,6 +1,6 @@
 # Responsible AI Report: Bias, Fairness, Governance and Sustainability
 
-<p class="subtitle">Smart City Traffic Intelligence capstone · Part 3, Task 7 · Ray · NUS SoC AI, ML and Data Science</p>
+<p class="subtitle">Smart City Traffic Intelligence capstone · Part 3, Task 7 · Han Song · NUS SoC AI, ML and Data Science</p>
 
 > **Disclosure.** No real accident dataset was sourced. The classification model predicts a **documented proxy label**, `high_risk`, defined in the capstone brief. It is *not* an accident prediction and must not be used as one.
 
