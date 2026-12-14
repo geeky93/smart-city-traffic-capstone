@@ -28,7 +28,7 @@ import pandas as pd  # noqa: E402
 from mlxtend.frequent_patterns import apriori, association_rules  # noqa: E402
 from sklearn.cluster import KMeans  # noqa: E402
 from sklearn.decomposition import PCA  # noqa: E402
-from sklearn.metrics import silhouette_score  # noqa: E402
+from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score, silhouette_score  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -50,17 +50,27 @@ def choose_k(X: np.ndarray, k_range=range(2, 10)) -> tuple[int, pd.DataFrame]:
     for k in k_range:
         km = KMeans(n_clusters=k, n_init=10, random_state=C.RANDOM_STATE).fit(X)
         sil = silhouette_score(X[sample], km.labels_[sample])
-        rows.append({"k": k, "inertia": km.inertia_, "silhouette": sil})
-        logger.info("K-means k=%d inertia=%.0f silhouette=%.3f", k, km.inertia_, sil)
+        dbi = davies_bouldin_score(X, km.labels_)          # lower = better separated
+        chi = calinski_harabasz_score(X, km.labels_)       # higher = denser, better separated
+        rows.append({"k": k, "inertia": km.inertia_, "silhouette": sil, "davies_bouldin": dbi, "calinski_harabasz": chi})
+        logger.info("K-means k=%d inertia=%.0f silhouette=%.3f Davies-Bouldin=%.3f Calinski-Harabasz=%.0f",
+                    k, km.inertia_, sil, dbi, chi)
     scores = pd.DataFrame(rows)
     spread = scores.silhouette.max() - scores.silhouette.min()
-    # The silhouette curve is almost flat (spread ~0.015), so no k is clearly better on geometry alone.
+    # No k is clearly best on geometry alone: the silhouette curve is almost flat (spread ~0.015),
+    # Davies-Bouldin keeps improving as k grows and Calinski-Harabasz prefers small k.
     # k = 6 is chosen for interpretability: it is the smallest k that separates an adverse-weather
-    # segment and splits weekday AM and PM peaks, and its silhouette is within 0.015 of the best.
+    # segment and splits weekday AM and PM peaks; its silhouette is within 0.015 of the best and
+    # Davies-Bouldin improves most sharply from k=5 to k=6 (1.536 -> 1.431).
     best_k = CHOSEN_K
     gap = scores.silhouette.max() - scores.set_index("k").loc[best_k, "silhouette"]
     logger.info("Silhouette spread across k=2..9 is only %.3f; selected k=%d for interpretability "
                 "(silhouette %.3f below the maximum)", spread, best_k, gap)
+    chosen = scores.set_index("k").loc[best_k]
+    logger.info("k=%d: Davies-Bouldin %.3f (rank %d of %d, lower is better), Calinski-Harabasz %.0f (rank %d of %d)",
+                best_k, chosen.davies_bouldin, int(scores.davies_bouldin.rank().loc[scores.k == best_k].iloc[0]),
+                len(scores), chosen.calinski_harabasz,
+                int(scores.calinski_harabasz.rank(ascending=False).loc[scores.k == best_k].iloc[0]), len(scores))
     return best_k, scores
 
 
@@ -131,7 +141,8 @@ def kmeans_clusters(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     prof.to_csv(C.RESULTS_DIR / "kmeans_cluster_profiles.csv")
     scores.round(4).to_csv(C.RESULTS_DIR / "kmeans_k_selection.csv", index=False)
     best = scores.set_index("k").loc[k]
-    return prof, {"k": k, "silhouette": float(best.silhouette), "inertia": float(best.inertia)}
+    return prof, {"k": k, "silhouette": float(best.silhouette), "inertia": float(best.inertia),
+                  "davies_bouldin": float(best.davies_bouldin), "calinski_harabasz": float(best.calinski_harabasz)}
 
 
 # ---------------------------------------------------------------------------
@@ -197,6 +208,8 @@ def main() -> int:
             mlflow.log_params({"cluster_features": ",".join(CLUSTER_FEATURES), "k": km_info["k"],
                                "apriori_min_support": 0.005, "rule_min_confidence": 0.5})
             mlflow.log_metrics({"silhouette": km_info["silhouette"], "inertia": km_info["inertia"],
+                                "davies_bouldin": km_info["davies_bouldin"],
+                                "calinski_harabasz": km_info["calinski_harabasz"],
                                 "n_rules": len(rules), "top_rule_lift": float(rules.lift.max())})
             mlflow.log_artifact(str(C.RESULTS_DIR / "kmeans_cluster_profiles.csv"))
             mlflow.log_artifact(str(C.RESULTS_DIR / "association_rules_top.csv"))
