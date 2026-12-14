@@ -14,6 +14,7 @@ part2_python/
 │   ├── cli_app.log             # sample CLI log (INFO invocations + ERROR on bad input)
 │   └── sample_session.txt      # 12 example commands and their output
 ├── figures/                    # fig01 ... fig06 (PNG)
+├── FEATURE_DICTIONARY.md       # every one of the 52 output columns: group, type, meaning
 ├── output/
 │   ├── traffic_clean.csv       # 40,575 hourly rows x 11 columns
 │   └── traffic_features.csv    # 40,575 rows x 52 columns (input to Part 3)
@@ -44,6 +45,8 @@ python cli_app/traffic_cli.py peaks     --day-type weekday --top 5
 python cli_app/traffic_cli.py compare   [--hour 8]
 python cli_app/traffic_cli.py best-time --day-type weekday --from 7 --to 19 [--weather Snow] [--duration 2]
 python cli_app/traffic_cli.py summary   --year 2017
+python cli_app/traffic_cli.py interactive               # guided menu: prompts for each input, Enter = default
+python cli_app/traffic_cli.py --help                    # all commands with worked examples
 ```
 
 | Command | Purpose |
@@ -54,6 +57,7 @@ python cli_app/traffic_cli.py summary   --year 2017
 | `compare` | weekday vs weekend vs holiday averages (optionally for one hour) |
 | `best-time` | recommended low-traffic travel window, optionally by weather and journey length |
 | `summary` | headline statistics, optionally for one year |
+| `interactive` | numbered menu that asks for each input (with defaults); invalid entries are logged as ERROR and the menu continues |
 
 ## Logging configuration
 
@@ -73,8 +77,24 @@ python cli_app/traffic_cli.py summary   --year 2017
 
 `print()` is used only in `traffic_cli.py`, to show the answer to the user. It is never used for progress or status.
 
+## Tests
+
+`python -m pytest -q` (from the repository root) runs **23 automated tests** in `tests/`. They cover: missing or empty input files, schema failures, duplicate removal, keeping the most severe weather for repeated hours, monthly-median imputation, missing-value handling, whole-day holiday labels, checking the target is never modified, feature ranges and balanced quartile classes, every CLI error path (exit code 2, no traceback), CLI logging, interactive mode, and agreement between the model input builder and the training feature set. The tests caught one real edge case: min-max scaling of a column with no variation, now handled.
+
+## Figures and what they show
+
+| Figure | Finding |
+|---|---|
+| `fig01_hourly_profile_by_day_type` | Weekdays have two commuter peaks, 07:00 (avg 6,184) and 16:00 (6,325), when 90% and 94% of hours exceed 5,500. Weekends and holidays have a single midday plateau (~4,400). |
+| `fig02_heatmap_day_hour` | Tuesday to Thursday afternoons are the hottest cells. Friday's PM peak is spread out. The 07:00 peak is equally strong Monday to Friday. |
+| `fig03_volume_distribution_quartiles` | Multi-modal: night (~400), shoulder (~2,800) and day (~4,600) modes. The mean describes few real hours, which is why quartile classes are used. |
+| `fig04_weather_impact` | Raw weather averages differ by ~900 vehicles, but within weekday 07:00–18:59 most of the gap disappears (5,225–5,654). Snow is the exception: about 8% lower daytime volume. |
+| `fig05_temperature_vs_traffic` | Overall r = 0.14. Within comparable hours the relationship is almost flat, so temperature is a weak, confounded driver. |
+| `fig06_monthly_congestion_trend` | Monthly volume and the congested share move together: winter dips, a July 2016 dip, the 2014–15 sensor gap, and 2017 as the busiest year. |
+
 ## Data decisions (summary)
 
+* Missing values (`handle_missing_values`): rows without the target are dropped. Numeric weather readings are filled with the same year-month median, and categorical weather with the month's most frequent label. The supplied file has no true nulls (logged at INFO); its missing holidays are the text "None", which is standardised.
 * One row per hour: the raw file repeats an hour when several weather conditions were observed. The most severe weather is kept so each hour's volume counts once.
 * Impossible values (0 K temperature, 9,831 mm/h rain) are imputed with the **median of the same year-month**, calculated in a loop over the affected months.
 * `traffic_volume` (the target) is never modified. Suspicious daytime near-zero counts are only flagged (`is_volume_anomaly`).

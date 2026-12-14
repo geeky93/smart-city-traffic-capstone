@@ -42,7 +42,8 @@ smart-city-traffic-capstone/
 │   ├── run_all.py
 │   ├── responsible_ai_report.pdf
 │   └── README.md
-├── tools/                        # report builder (Markdown -> PDF) and stylesheet
+├── tests/                        # 23 pytest tests (pipeline, features, CLI, model inputs)
+├── tools/                        # report builder (Markdown -> PDF), all-in-one generator, stylesheet
 ├── capstone_all_in_one.py        # every Python module in one runnable file (Parts 1-3)
 ├── final_capstone_report.pdf
 └── requirements.txt
@@ -81,6 +82,9 @@ python part2_python/pipeline.py                 # add --debug for DEBUG-level in
 python part2_python/cli_app/traffic_cli.py peaks --day-type weekday --top 5
 python part2_python/cli_app/traffic_cli.py best-time --day-type weekday --from 7 --to 19
 
+python -m pytest -q                             # 23 automated tests
+python part2_python/cli_app/traffic_cli.py interactive   # guided menu version of the CLI
+
 # Part 3 (needs the Part 2 output)
 python part3_machine_learning/run_all.py --fresh   # about 2 minutes on a laptop CPU
 cd part3_machine_learning && uvicorn deployment.app:app --port 8000   # API docs at /docs
@@ -98,6 +102,7 @@ mlflow ui --backend-store-uri sqlite:///mlflow/mlflow.db
 | `compare` | `--hour 8` | weekday vs weekend vs holiday |
 | `best-time` | `--day-type weekday --from 7 --to 19 --weather Snow` | recommended low-traffic window |
 | `summary` | `--year 2017` | headline statistics |
+| `interactive` | (no flags) | numbered menu that prompts for each input with defaults |
 
 ## Machine learning models (Part 3)
 
@@ -106,7 +111,8 @@ mlflow ui --backend-store-uri sqlite:///mlflow/mlflow.db
 | Traffic volume regression | LightGBM (vs Ridge, Random Forest) | MAE 215, R² 0.966 |
 | Proxy-risk classification | Random Forest (vs Logistic, LightGBM) | F1 0.928, ROC AUC 0.998 |
 | Next-hour forecasting | LSTM (64 units, 24 h lookback) | MAE 165, R² 0.984 |
-| Clustering / rules | K-means k = 6; Apriori, 190 rules | 6 interpretable traffic regimes; top lift 3.81 |
+| Clustering / rules | K-means k = 6; Apriori, 190 rules | 6 interpretable traffic regimes (4 quality metrics); top lift 3.81 |
+| Recommendation | Model + history blend | Backtest on actual 2018 traffic: advice right on 98.9–100% of days |
 
 Model versions and metrics are in `part3_machine_learning/mlflow/MODEL_VERSIONS.md`. The models are explained with SHAP. MLflow is the advanced technique, with int8 quantisation as a second one.
 

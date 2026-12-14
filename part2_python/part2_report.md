@@ -13,6 +13,7 @@
 | Schema | All 9 expected columns present, numeric types valid | Validated *before* any processing |
 | Inconsistent labels | 1,730 descriptions differ only by case (`Sky is Clear`, `SQUALLS`) | Lower-cased, so 38 labels become 37 |
 | Date/time | All values parse as `YYYY-MM-DD HH:MM:SS` | Parsed and sorted; unparseable rows would be dropped |
+| Missing values | No true nulls in the file (missing holidays are the text "None") | Explicit step: target rows dropped, numeric weather by monthly median, categorical by monthly mode |
 | Exact duplicates | 17 rows | Dropped |
 | Holiday labels | Only the 00:00 record of a holiday is labelled | Label applied to the whole day (+1,348 rows, loop over 53 dates) |
 | Repeated hours | 7,612 extra rows: one hour logged under several weather types | Collapsed to one row per hour, keeping the most severe weather |
@@ -25,7 +26,7 @@ Result: **40,575 clean hourly rows × 11 columns** (`output/traffic_clean.csv`).
 
 **Feature engineering (40,575 × 52).** Shape before and after is logged at INFO, and intermediate values at DEBUG. *Time:* hour, day of week, month, weekend, holiday, rush hour, time-of-day band. *Cyclical:* sin/cos of hour, weekday and month, so that 23:00 sits next to 00:00. *Weather:* 10 one-hot columns (Smoke/Squall grouped as `Other`, < 25 h each), a 0–4 severity score, and precipitation, low-visibility, severe-weather and freezing flags. *Scaled:* z-score temperature, min-max cloud cover, and log1p + min-max rain/snow. *Target:* `congestion_category` from the data-driven **quartiles** of traffic volume (Q1 = 1,248, median = 3,427, Q3 = 4,952; DEBUG-logged), giving four balanced classes: Low, Medium, High, Severe. `is_congested` keeps the Part 1 definition (> 5,500).
 
-**Mini application.** `cli_app/traffic_cli.py` offers six commands: `lookup`, `day`, `peaks`, `compare`, `best-time` and `summary`. It logs each invocation and its arguments at INFO in `cli_app.log`. Bad input (for example `2017-13-45`, an unknown weather type or an hour above 23) produces one clear ERROR line and exit code 2, with no traceback. `print()` is used only for the answer itself. `sample_session.txt` shows twelve example calls.
+**Mini application.** `cli_app/traffic_cli.py` offers six commands: `lookup`, `day`, `peaks`, `compare`, `best-time` and `summary`. It logs each invocation and its arguments at INFO in `cli_app.log`. Bad input (for example `2017-13-45`, an unknown weather type or an hour above 23) produces one clear ERROR line and exit code 2, with no traceback. `print()` is used only for the answer itself. An `interactive` menu guides users who prefer prompts with defaults, and `--help` lists worked examples. `sample_session.txt` shows twelve example calls. **Quality:** 23 pytest tests cover every cleaning step, the features and the CLI error paths, and `FEATURE_DICTIONARY.md` documents all 52 columns.
 
 <div class="pagebreak"></div>
 

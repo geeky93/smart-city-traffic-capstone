@@ -10,8 +10,8 @@ part3_machine_learning/
 ├── src/
 │   ├── common.py                    # paths, shared feature set, proxy label, chronological split
 │   ├── train_supervised.py          # Task 1: regression + classification (3 algorithms each), MLflow, registry
-│   ├── unsupervised.py              # Task 2: K-means (k=6) + Apriori association rules
-│   ├── deep_learning.py             # Task 3/4: LSTM forecaster, SHAP, int8 quantisation
+│   ├── unsupervised.py              # Task 2: K-means (k=6; elbow, silhouette, Davies-Bouldin, Calinski-Harabasz) + Apriori
+│   ├── deep_learning.py             # Task 3/4: LSTM forecaster, LSTM permutation importance, SHAP, int8 quantisation
 │   └── export_mlflow_summary.py     # Task 6.2: readable export of runs + model versions
 ├── notebooks/part3_walkthrough.ipynb   # executed notebook: every result, live recommender + API calls
 ├── models/                          # joblib/pt models, champions, model_registry.json
@@ -20,7 +20,7 @@ part3_machine_learning/
 │   ├── artifacts/                   # logged models and artifacts
 │   ├── runs_summary.csv             # every run: params + metrics
 │   └── MODEL_VERSIONS.md            # registered models, versions, @champion aliases, metrics
-├── recommendation_system/recommender.py   # Task 5: travel-time recommender (CLI + importable class)
+├── recommendation_system/recommender.py   # Task 5: travel-time recommender (CLI + class) + 2018 backtest
 ├── deployment/
 │   ├── app.py                       # Task 6.3: FastAPI mock-up (/health, /predict/volume, /predict/risk, /recommend)
 │   ├── test_api.py                  # 11 automated request/response checks (TestClient)
@@ -72,12 +72,12 @@ Common feature set (30 features): hour, day of week, month, weekend, holiday and
 |---|---|---|
 | Regression (volume) | Ridge / Random Forest / **LightGBM** | MAE 538 / 218 / **215**; R² 0.876 / 0.965 / **0.966** |
 | Classification (proxy risk) | Logistic / **Random Forest** / LightGBM | F1 0.873 / **0.928** / 0.925; ROC AUC 0.996 / **0.998** / 0.997 |
-| Clustering | K-means, k = 6 | overnight (weekday / weekend), adverse-weather off-peak, weekend daytime, weekday AM peak, weekday PM peak |
+| Clustering | K-means, k = 6 | overnight (weekday / weekend), adverse-weather off-peak, weekend daytime, weekday AM peak, weekday PM peak. k evaluated with elbow, silhouette, Davies–Bouldin and Calinski–Harabasz (they disagree, so k is chosen for interpretability; DB improves most from k = 5 to 6) |
 | Association rules | Apriori, 190 rules → congestion | e.g. *Weekday ∧ AM peak ∧ Mild → Severe* (conf 0.92, lift 3.69) |
 | Deep learning | LSTM next-hour forecaster | MAE **165** (R² 0.984) vs 567 seasonal naive and 216 for the no-lag champion |
-| Explainability | SHAP TreeExplainer | Next hour: lag-1 volume and target hour dominate. Demand: hour of day ≫ day of week > rush hour > temperature. |
+| Explainability | Permutation importance **on the LSTM itself** + SHAP TreeExplainer on a same-input LightGBM and on the demand model | LSTM: shuffling recent volume adds +1,126 MAE and time of day +708; weather inputs add < 5. SHAP agrees: last-hour volume and hour of day dominate; weather ranks last. |
 | Advanced technique | **MLflow** (+ int8 quantisation) | 15 tracked runs, 3 registered models with versions and `@champion` aliases. Quantisation: −69% size, +5.8% MAE. |
-| Recommendation | Model + history blend | e.g. weekday 09–16 → travel 10:00–11:00 (21% less traffic than 15:00) |
+| Recommendation | Model + history blend, **backtested on actual 2018 traffic** (history limited to ≤ 2017) | Weekday 09–15: advised hour quieter than the "avoid" hour on 98.9% of 188 days, 21.8% less actual traffic. Weekday 06–21: 100% of days, 57% less. Weekend: 100% of 78 days, 46% less. |
 | Monitoring | MAE ratio + calibrated PSI | 2 production ALERTs (Jan and Apr 2018 snowstorms); all 3 synthetic stress tests detected |
 
 Full methodology and discussion: `../final_capstone_report.pdf`. Model versions: `mlflow/MODEL_VERSIONS.md`.

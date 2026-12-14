@@ -943,13 +943,15 @@ def add_scaled_features(df: pd.DataFrame) -> pd.DataFrame:
     logger.debug("temp_c z-score parameters: mean=%.4f std=%.4f", mu, sigma)
 
     cmin, cmax = df["clouds_all"].min(), df["clouds_all"].max()
-    df["clouds_minmax"] = ((df["clouds_all"] - cmin) / (cmax - cmin)).round(6)
+    span = cmax - cmin
+    df["clouds_minmax"] = ((df["clouds_all"] - cmin) / span).round(6) if span > 0 else 0.0
     logger.debug("clouds_all min-max parameters: min=%s max=%s", cmin, cmax)
 
     for col in ("rain_1h", "snow_1h"):
         logged = np.log1p(df[col])
         lo, hi = logged.min(), logged.max()
-        df[f"{col}_log_minmax"] = ((logged - lo) / (hi - lo) if hi > lo else 0.0).round(6)
+        # a column with no variation (e.g. no snow in a short extract) scales to 0 rather than dividing by 0
+        df[f"{col}_log_minmax"] = ((logged - lo) / (hi - lo)).round(6) if hi > lo else 0.0
         logger.debug("%s log1p min-max parameters: min=%.4f max=%.4f", col, lo, hi)
     logger.info("Scaled features added: temp_c_z (z-score), clouds_minmax, rain_1h_log_minmax, snow_1h_log_minmax")
     return df
@@ -1400,6 +1402,45 @@ def propagate_holidays(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def handle_missing_values(df: pd.DataFrame) -> pd.DataFrame:
+    """Treat genuinely missing (null) values, column by column.
+
+    traffic_volume        the target is never invented: rows without it are dropped
+    temp, rain, snow,     numeric weather readings: median of the same year-month
+    clouds_all
+    weather_main /        categorical weather: most frequent label in the same year-month,
+    weather_description   falling back to the overall mode
+    (holiday nulls are handled in standardise_categoricals as 'None')
+    """
+    null_counts = df.isna().sum()
+    logger.debug("Null counts before treatment: %s", null_counts[null_counts > 0].to_dict() or "none")
+    if null_counts.sum() == 0:
+        logger.info("Missing values: none found in any column (holiday placeholders already standardised)")
+        return df
+
+    if null_counts["traffic_volume"]:
+        logger.warning("Missing values: dropped %d row(s) without traffic_volume (reason: target is never imputed)",
+                       int(null_counts["traffic_volume"]))
+        df = df.dropna(subset=["traffic_volume"]).reset_index(drop=True)
+
+    for col in ("temp", "rain_1h", "snow_1h", "clouds_all"):
+        mask = df[col].isna()
+        if mask.any():
+            df = impute_by_month(df, col, mask, "value missing in the source file")
+
+    period = df["date_time"].dt.to_period("M")
+    for col in ("weather_main", "weather_description"):
+        mask = df[col].isna()
+        if not mask.any():
+            continue
+        overall = df[col].mode().iloc[0]
+        monthly_mode = df[~mask].groupby(period[~mask])[col].agg(lambda s: s.mode().iloc[0])
+        df.loc[mask, col] = period[mask].map(monthly_mode).fillna(overall)
+        logger.warning("Missing values: filled %d %s value(s) with the most frequent label of the same month",
+                       int(mask.sum()), col)
+    return df
+
+
 def remove_exact_duplicates(df: pd.DataFrame) -> pd.DataFrame:
     dup = df.duplicated()
     n = int(dup.sum())
@@ -1509,17 +1550,20 @@ def flag_volume_anomalies(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def report_coverage(df: pd.DataFrame) -> None:
+    """Log how many hours are missing from the hourly series (gaps are reported, not imputed)."""
     full_range = pd.date_range(df["date_time"].min(), df["date_time"].max(), freq="h")
-    missing = len(full_range) - df["date_time"].nunique()
     gaps = full_range.difference(df["date_time"])
-    longest = 0
-    if len(gaps):
-        runs = (pd.Series(gaps).diff() != pd.Timedelta(hours=1)).cumsum()
-        longest = int(pd.Series(gaps).groupby(runs).size().max())
+    if len(gaps) == 0:
+        logger.info("Coverage: complete hourly series, %d hours with no gaps", len(full_range))
+        return
+    gap_series = pd.Series(gaps)
+    runs = (gap_series.diff() != pd.Timedelta(hours=1)).cumsum()
+    longest = gap_series.groupby(runs).agg(["size", "min", "max"]).sort_values("size").iloc[-1]
     logger.warning(
         "Coverage: %d of %d hours (%.1f%%) are missing from the series; longest gap %d hours "
-        "(~%.0f days, Aug 2014-Jun 2015). Gaps are not imputed",
-        missing, len(full_range), 100 * missing / len(full_range), longest, longest / 24,
+        "(~%.0f days, %s to %s). Gaps are not imputed",
+        len(gaps), len(full_range), 100 * len(gaps) / len(full_range), longest["size"], longest["size"] / 24,
+        longest["min"].strftime("%Y-%m-%d"), longest["max"].strftime("%Y-%m-%d"),
     )
 
 
@@ -1528,6 +1572,7 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     df = strip_whitespace(df)
     df = standardise_categoricals(df)
     df = parse_datetimes(df)
+    df = handle_missing_values(df)
     df = remove_exact_duplicates(df)
     df = propagate_holidays(df)
     df = collapse_repeated_hours(df)
@@ -1608,6 +1653,7 @@ Commands
     best-time  [--day-type ...] [--weather W] [--from H] [--to H] [--duration N]
                                                        recommended low-traffic travel window(s)
     summary    [--year YYYY]                          headline statistics
+    interactive                                       guided menu (prompts for every input)
 
 Examples
     python cli_app/traffic_cli.py lookup --datetime "2017-05-10 08:00"
@@ -1832,8 +1878,94 @@ COMMANDS = {"lookup": cmd_lookup, "day": cmd_day, "peaks": cmd_peaks, "compare":
             "best-time": cmd_best_time, "summary": cmd_summary}
 
 
+EXAMPLES = """examples:
+  traffic_cli lookup --datetime "2017-05-10 08:00"
+  traffic_cli day --date 2017-07-04
+  traffic_cli peaks --day-type weekday --top 5
+  traffic_cli compare --hour 8
+  traffic_cli best-time --day-type weekday --from 7 --to 19 --weather Snow --duration 2
+  traffic_cli summary --year 2017
+  traffic_cli interactive          (guided menu: no flags to remember)
+"""
+
+
+def _ask(prompt: str, default: str | None = None) -> str:
+    """Prompt in interactive mode; Enter accepts the default shown in brackets."""
+    shown = f" [{default}]" if default is not None else ""
+    answer = input(f"{prompt}{shown}: ").strip()
+    return answer or (default or "")
+
+
+def _ask_int(prompt: str, default: int | None = None) -> int | None:
+    text = _ask(prompt, None if default is None else str(default))
+    if text == "":
+        return None
+    try:
+        return int(text)
+    except ValueError as exc:
+        raise UserInputError(f"'{text}' is not a whole number") from exc
+
+
+def _ask_day_type(default: str = "weekday") -> str:
+    value = _ask("Day type (weekday/weekend/holiday/all)", default).lower()
+    if value not in DAY_TYPES:
+        raise UserInputError(f"Day type must be one of {', '.join(DAY_TYPES)}")
+    return value
+
+
+MENU = [
+    ("1", "Look up one hour", "lookup"), ("2", "Hour-by-hour view of a date", "day"),
+    ("3", "Busiest hours", "peaks"), ("4", "Weekday vs weekend vs holiday", "compare"),
+    ("5", "Best time to travel", "best-time"), ("6", "Summary statistics", "summary"),
+]
+
+
+def run_interactive(df: pd.DataFrame) -> int:
+    """Guided menu for users who prefer not to type command-line flags."""
+    print("I-94 Traffic Analytics: interactive mode (Enter accepts the [default], q quits)")
+    while True:
+        print("\n" + "\n".join(f"  {key}. {label}" for key, label, _ in MENU) + "\n  q. Quit")
+        try:
+            choice = input("Choose an option: ").strip().lower()
+        except EOFError:
+            print()
+            return 0
+        if choice in ("q", "quit", "exit"):
+            print("Goodbye.")
+            return 0
+        command = next((cmd for key, _, cmd in MENU if key == choice), None)
+        if command is None:
+            logger.error("Invalid menu choice: %r", choice)
+            continue
+        try:
+            if command == "lookup":
+                ns = argparse.Namespace(datetime=_ask("Date and hour (YYYY-MM-DD HH:MM)", "2017-05-10 08:00"))
+            elif command == "day":
+                ns = argparse.Namespace(date=_ask("Date (YYYY-MM-DD)", "2017-07-04"))
+            elif command == "peaks":
+                ns = argparse.Namespace(day_type=_ask_day_type(), top=_ask_int("How many hours to show", 5))
+            elif command == "compare":
+                ns = argparse.Namespace(hour=_ask_int("Hour 0-23 (Enter = all hours)"))
+            elif command == "best-time":
+                day_type = _ask_day_type()
+                weather = _ask("Weather (Clear/Clouds/Rain/Snow/..., Enter = any)", "")
+                ns = argparse.Namespace(day_type=day_type, weather=weather or None,
+                                        start=_ask_int("Earliest hour", 6), end=_ask_int("Latest hour", 20),
+                                        duration=_ask_int("Journey length in hours", 1))
+            else:
+                ns = argparse.Namespace(year=_ask_int("Year (Enter = all years)"))
+            logger.info("Interactive command: %s with arguments %s", command, vars(ns))
+            print("\n" + COMMANDS[command](df, ns))
+        except UserInputError as exc:
+            logger.error("Invalid input for '%s': %s", command, exc)
+        except EOFError:
+            print()
+            return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="traffic_cli", description="Query the processed I-94 traffic dataset.")
+    p = argparse.ArgumentParser(prog="traffic_cli", description="Query the processed I-94 traffic dataset.",
+                                epilog=EXAMPLES, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = p.add_subparsers(dest="command", required=True)
     s = sp.add_parser("lookup", help="traffic and weather at a specific date/time")
     s.add_argument("--datetime", required=True, help='e.g. "2017-05-10 08:00"')
@@ -1852,6 +1984,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--duration", type=int, default=1, help="journey length in whole hours")
     s = sp.add_parser("summary", help="headline statistics")
     s.add_argument("--year", type=int, default=None)
+    sp.add_parser("interactive", help="guided menu that asks for each input")
     return p
 
 
@@ -1869,6 +2002,8 @@ def main(argv: list[str] | None = None) -> int:
     logger.info("Command invoked: %s with arguments %s", args.command, params)
     try:
         df = load_data()
+        if args.command == "interactive":
+            return run_interactive(df)
         print(COMMANDS[args.command](df, args))
     except UserInputError as exc:
         logger.error("Invalid input for '%s': %s", args.command, exc)
@@ -2410,7 +2545,7 @@ import pandas as pd  # noqa: E402
 from mlxtend.frequent_patterns import apriori, association_rules  # noqa: E402
 from sklearn.cluster import KMeans  # noqa: E402
 from sklearn.decomposition import PCA  # noqa: E402
-from sklearn.metrics import silhouette_score  # noqa: E402
+from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score, silhouette_score  # noqa: E402
 from sklearn.preprocessing import StandardScaler  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -2432,17 +2567,27 @@ def choose_k(X: np.ndarray, k_range=range(2, 10)) -> tuple[int, pd.DataFrame]:
     for k in k_range:
         km = KMeans(n_clusters=k, n_init=10, random_state=C.RANDOM_STATE).fit(X)
         sil = silhouette_score(X[sample], km.labels_[sample])
-        rows.append({"k": k, "inertia": km.inertia_, "silhouette": sil})
-        logger.info("K-means k=%d inertia=%.0f silhouette=%.3f", k, km.inertia_, sil)
+        dbi = davies_bouldin_score(X, km.labels_)          # lower = better separated
+        chi = calinski_harabasz_score(X, km.labels_)       # higher = denser, better separated
+        rows.append({"k": k, "inertia": km.inertia_, "silhouette": sil, "davies_bouldin": dbi, "calinski_harabasz": chi})
+        logger.info("K-means k=%d inertia=%.0f silhouette=%.3f Davies-Bouldin=%.3f Calinski-Harabasz=%.0f",
+                    k, km.inertia_, sil, dbi, chi)
     scores = pd.DataFrame(rows)
     spread = scores.silhouette.max() - scores.silhouette.min()
-    # The silhouette curve is almost flat (spread ~0.015), so no k is clearly better on geometry alone.
+    # No k is clearly best on geometry alone: the silhouette curve is almost flat (spread ~0.015),
+    # Davies-Bouldin keeps improving as k grows and Calinski-Harabasz prefers small k.
     # k = 6 is chosen for interpretability: it is the smallest k that separates an adverse-weather
-    # segment and splits weekday AM and PM peaks, and its silhouette is within 0.015 of the best.
+    # segment and splits weekday AM and PM peaks; its silhouette is within 0.015 of the best and
+    # Davies-Bouldin improves most sharply from k=5 to k=6 (1.536 -> 1.431).
     best_k = CHOSEN_K
     gap = scores.silhouette.max() - scores.set_index("k").loc[best_k, "silhouette"]
     logger.info("Silhouette spread across k=2..9 is only %.3f; selected k=%d for interpretability "
                 "(silhouette %.3f below the maximum)", spread, best_k, gap)
+    chosen = scores.set_index("k").loc[best_k]
+    logger.info("k=%d: Davies-Bouldin %.3f (rank %d of %d, lower is better), Calinski-Harabasz %.0f (rank %d of %d)",
+                best_k, chosen.davies_bouldin, int(scores.davies_bouldin.rank().loc[scores.k == best_k].iloc[0]),
+                len(scores), chosen.calinski_harabasz,
+                int(scores.calinski_harabasz.rank(ascending=False).loc[scores.k == best_k].iloc[0]), len(scores))
     return best_k, scores
 
 
@@ -2513,7 +2658,8 @@ def kmeans_clusters(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     prof.to_csv(C.RESULTS_DIR / "kmeans_cluster_profiles.csv")
     scores.round(4).to_csv(C.RESULTS_DIR / "kmeans_k_selection.csv", index=False)
     best = scores.set_index("k").loc[k]
-    return prof, {"k": k, "silhouette": float(best.silhouette), "inertia": float(best.inertia)}
+    return prof, {"k": k, "silhouette": float(best.silhouette), "inertia": float(best.inertia),
+                  "davies_bouldin": float(best.davies_bouldin), "calinski_harabasz": float(best.calinski_harabasz)}
 
 
 # ---------------------------------------------------------------------------
@@ -2579,6 +2725,8 @@ def main() -> int:
             mlflow.log_params({"cluster_features": ",".join(CLUSTER_FEATURES), "k": km_info["k"],
                                "apriori_min_support": 0.005, "rule_min_confidence": 0.5})
             mlflow.log_metrics({"silhouette": km_info["silhouette"], "inertia": km_info["inertia"],
+                                "davies_bouldin": km_info["davies_bouldin"],
+                                "calinski_harabasz": km_info["calinski_harabasz"],
                                 "n_rules": len(rules), "top_rule_lift": float(rules.lift.max())})
             mlflow.log_artifact(str(C.RESULTS_DIR / "kmeans_cluster_profiles.csv"))
             mlflow.log_artifact(str(C.RESULTS_DIR / "association_rules_top.csv"))
@@ -2606,9 +2754,9 @@ Model        PyTorch LSTM (1 layer, 64 units). Its last hidden state is joined w
              target-hour covariates and passed to an MLP head.
 Comparators  naive persistence (t-1), seasonal naive (same hour yesterday), the Task 1 champion
              (no lags), and a LightGBM trained on exactly the same inputs (lags flattened).
-Explain      LSTMs are hard to explain directly, so SHAP TreeExplainer is applied to the comparable
-             LightGBM, which is trained on the same windows and features (allowed by the brief).
-             SHAP is also applied to the Task 1 champion to show the drivers of demand.
+Explain      (1) the LSTM itself is explained with permutation importance (shuffle one input, measure the
+             MAE increase). (2) SHAP TreeExplainer is applied to a comparable LightGBM trained on the same
+             windows and features (allowed by the brief), and to the Task 1 champion to show demand drivers.
 Advanced     dynamic int8 quantisation of the LSTM: size, latency and accuracy are compared with fp32.
              All runs are tracked in MLflow.
 
@@ -2817,6 +2965,48 @@ def shap_explanations(lgbm_lag: LGBMRegressor, X_lag_test: pd.DataFrame, champio
     return out
 
 
+def lstm_permutation_importance(model: nn.Module, X_seq: np.ndarray, X_cov: np.ndarray, y: np.ndarray,
+                                base_mae: float, repeats: int = 3) -> pd.DataFrame:
+    """Model-agnostic explanation of the LSTM itself (complements SHAP on the tree comparator).
+
+    Each input is shuffled across test windows (for history inputs, the whole 24-hour sequence of that
+    feature), which breaks its link with the target. The rise in MAE shows how much the LSTM relies on it.
+    A separate random generator is used so the rest of the pipeline stays reproducible.
+    """
+    rng = np.random.default_rng(C.RANDOM_STATE)
+    rows = []
+    inputs = [("history", j, name) for j, name in enumerate(SEQ_FEATURES)] + \
+             [("target hour", j, name) for j, name in enumerate(TARGET_COVARIATES)]
+    for block, j, name in inputs:
+        increases = []
+        for _ in range(repeats):
+            xs, xc = X_seq.copy(), X_cov.copy()
+            perm = rng.permutation(len(y))
+            if block == "history":
+                xs[:, :, j] = xs[perm, :, j]
+            else:
+                xc[:, j] = xc[perm, j]
+            increases.append(mean_absolute_error(y, predict(model, xs, xc)) - base_mae)
+        rows.append({"input": f"{name} ({block})", "block": block, "mae_increase": float(np.mean(increases)),
+                     "mae_increase_pct": float(100 * np.mean(increases) / base_mae)})
+    imp = pd.DataFrame(rows).sort_values("mae_increase", ascending=False).round(2)
+    imp.to_csv(C.RESULTS_DIR / "lstm_permutation_importance.csv", index=False)
+
+    top = imp.head(12).iloc[::-1]
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    ax.barh(top["input"], top["mae_increase"], color=np.where(top["block"] == "history", "#2F5D8A", "#E07B39"))
+    ax.set(xlabel="Increase in test MAE when the input is shuffled (vehicles/hour)",
+           title=f"LSTM permutation importance (baseline MAE {base_mae:.0f})")
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color="#2F5D8A"), plt.Rectangle((0, 0), 1, 1, color="#E07B39")],
+              labels=["previous 24 hours", "target-hour covariate"], frameon=False, loc="lower right", fontsize=8)
+    fig.tight_layout()
+    fig.savefig(C.FIG_DIR / "lstm_permutation_importance.png", dpi=150)
+    plt.close(fig)
+    for r in imp.head(5).itertuples():
+        logger.info("LSTM permutation importance: %-32s +%.0f MAE (+%.0f%%)", r.input, r.mae_increase, r.mae_increase_pct)
+    return imp
+
+
 def main() -> int:
     C.setup_logging(C.RESULTS_DIR / "logs" / "deep_learning.log")
     torch.set_num_threads(max(1, torch.get_num_threads()))
@@ -2865,6 +3055,9 @@ def main() -> int:
             results.append({"model": "lstm_fp32", **m, "train_seconds": round(train_s, 1), "model_size_mb": size,
                             "latency_ms_per_512": lat})
             logger.info("LSTM fp32 test MAE %.1f RMSE %.1f R2 %.4f (%.0fs training)", m["mae"], m["rmse"], m["r2"], train_s)
+            perm_imp = lstm_permutation_importance(model, w["X_seq"][te], w["X_cov"][te], y_te, m["mae"])
+            mlflow.log_artifact(str(C.FIG_DIR / "lstm_permutation_importance.png"))
+            mlflow.log_artifact(str(C.RESULTS_DIR / "lstm_permutation_importance.csv"))
 
         # --- Advanced technique: dynamic int8 quantisation
         with mlflow.start_run(run_name="lstm_int8_dynamic_quantised"):
@@ -2922,6 +3115,7 @@ def main() -> int:
         shap_info = shap_explanations(lgbm, X_flat[te], champion, df[df.date_time >= C.TEST_START])
         (C.RESULTS_DIR / "deep_learning_summary.json").write_text(json.dumps(
             {"windows": {s: int((w["split"] == s).sum()) for s in ("train", "valid", "test")}, "shap": shap_info,
+             "lstm_permutation_importance_top": perm_imp.head(6).set_index("input")["mae_increase"].to_dict(),
              "metrics": res.to_dict(orient="records")}, indent=2, default=str), encoding="utf-8")
     except (OSError, ValueError, KeyError, RuntimeError):
         logger.error("Deep learning stage failed", exc_info=True)
@@ -3009,10 +3203,13 @@ class Recommendation:
 
 
 class TravelTimeRecommender:
-    def __init__(self, model_path: Path | None = None):
+    def __init__(self, model_path: Path | None = None, history_end: pd.Timestamp | None = None):
+        """history_end limits the historical profiles to data before that time (used for honest backtests)."""
         self.model = joblib.load(model_path or C.MODELS_DIR / "regressor_champion.joblib")
         df = C.load_features()
         self.thresholds = C.congestion_thresholds(df)
+        if history_end is not None:
+            df = df[df["date_time"] < history_end]
         df = df.assign(wgroup=df["weather_main"].map(weather_group), dtype=df["day_type"].str.lower())
         self.history = df.groupby(["dtype", "wgroup", "hour"]).agg(
             hist_median=("traffic_volume", "median"), hist_congested=("is_congested", "mean"), n=("traffic_volume", "size"))
@@ -3087,6 +3284,55 @@ def day_type_override_holiday(day: pd.Timestamp) -> bool:
     return day.normalize() in hol
 
 
+def backtest_recommendations() -> pd.DataFrame:
+    """Check the recommendations against what actually happened on every day of the 2018 hold-out.
+
+    The recommender is rebuilt with history up to Dec 2017 only (the champion model is also trained only
+    to Dec 2017), so nothing from 2018 leaks into the advice. For each complete 2018 day and travel window,
+    the day's own date, most common weather and mean temperature are passed in (as a forecast would be),
+    and the advised hour is compared with the ACTUAL hourly volumes of that day.
+    """
+    rec = TravelTimeRecommender(history_end=C.TEST_START)
+    actual = C.load_features()
+    actual = actual[actual["date_time"] >= C.TEST_START]
+    windows = [("weekday", 6, 21), ("weekday", 9, 15), ("weekend", 8, 20)]
+    rows = []
+    for day, g in actual.groupby(actual["date_time"].dt.normalize()):
+        day_type = "weekend" if day.dayofweek >= 5 else "weekday"
+        for wtype, start, end in windows:
+            if wtype != day_type:
+                continue
+            hours = g[g["hour"].between(start, end)].set_index("hour")["traffic_volume"]
+            if len(hours) != end - start + 1:          # skip days with missing hours in the window
+                continue
+            in_window = g[g["hour"].between(start, end)]
+            r = rec.recommend(date=str(day.date()), weather=in_window["weather_main"].mode().iloc[0],
+                              temp_c=float(in_window["temp_c"].mean()), earliest=start, latest=end)
+            best_h, worst_h = int(r.best_window[:2]), int(r.worst_window[:2])
+            rank = int((hours < hours[best_h]).sum()) + 1   # 1 = the quietest hour of the window that day
+            rows.append({"date": day.date(), "window": f"{start:02d}-{end:02d}", "day_type": r.day_type,
+                         "advised_hour": best_h, "avoid_hour": worst_h, "actual_advised": int(hours[best_h]),
+                         "actual_avoid": int(hours[worst_h]), "actual_window_mean": float(hours.mean()),
+                         "actual_quietest": int(hours.min()), "advised_rank": rank, "hours_in_window": len(hours)})
+    bt = pd.DataFrame(rows)
+    bt.to_csv(C.RESULTS_DIR / "recommendation_backtest.csv", index=False)
+    summary = bt.groupby(["window", "day_type"]).apply(lambda d: pd.Series({
+        "days": len(d),
+        "advised_beats_avoid_pct": 100 * (d.actual_advised < d.actual_avoid).mean(),
+        "actual_reduction_vs_avoid_pct": 100 * (1 - d.actual_advised.sum() / d.actual_avoid.sum()),
+        "actual_reduction_vs_window_mean_pct": 100 * (1 - d.actual_advised.sum() / d.actual_window_mean.sum()),
+        "advised_in_3_quietest_pct": 100 * (d.advised_rank <= 3).mean(),
+        "excess_over_quietest_hour": (d.actual_advised - d.actual_quietest).mean(),
+    }), include_groups=False).round(1).reset_index()
+    summary.to_csv(C.RESULTS_DIR / "recommendation_backtest_summary.csv", index=False)
+    for r in summary.itertuples():
+        logger.info("Backtest %s %s (%d days): advised hour quieter than avoid hour on %.0f%% of days; actual traffic "
+                    "%.0f%% lower than the avoid hour and %.0f%% below the window average", r.day_type, r.window,
+                    r.days, r.advised_beats_avoid_pct, r.actual_reduction_vs_avoid_pct,
+                    r.actual_reduction_vs_window_mean_pct)
+    return summary
+
+
 def build_recommendation_table(rec: TravelTimeRecommender) -> pd.DataFrame:
     """Pre-computed lookup of the best 1-hour window per day type and weather, for two travel windows:
     the full day (06:00-21:59) and business hours (09:00-15:59, for trips that cannot move to the edges)."""
@@ -3130,6 +3376,8 @@ def main(argv: list[str] | None = None) -> int:
                 json.dumps([asdict(e) | {"hourly": None} for e in examples], indent=2), encoding="utf-8")
             for e in examples:
                 print(e.message)
+            print("\nBacktest on 2018 (actual traffic):")
+            print(backtest_recommendations().to_string(index=False))
             return 0
         if args.weather not in {"Clear", "Clouds", "Rain", "Drizzle", "Snow", "Mist", "Fog", "Haze", "Thunderstorm",
                                 "Smoke", "Squall"}:
